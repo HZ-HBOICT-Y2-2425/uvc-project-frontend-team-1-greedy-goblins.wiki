@@ -35,7 +35,7 @@ De pipeline installeert ook alle benodigde dependencies, en probeert alle code t
 
 Door middel van deze dockerfile wordt een container gemaakt die benodigdheden uitvoert en ook de code test. 
 
-## Environmental parameters are managed separately.
+## 3.1 Environmental parameters are managed separately.
 
 --
 
