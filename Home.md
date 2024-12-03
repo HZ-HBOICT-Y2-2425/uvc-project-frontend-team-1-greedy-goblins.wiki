@@ -8,8 +8,8 @@ Brandon de Baat (00073578)
 
 Damian de Ruijter (00096869)
 
-Timo Adriaanse(00096985)
+Timo Adriaanse (00096985)
 
-Kylian van Helden(00096121)
+Kylian van Helden (00096121)
 
 Atilla Özbey (00096937)
