@@ -2,7 +2,7 @@
 
 ![image](https://github.com/user-attachments/assets/f90a3cde-d9e0-44ec-ace0-6f1dfc9c4fee)
 
-## The software is released to the end user.
+## 1.1 The software is released to the end user.
 
 Aan het einde van elke sprint zullen wij onze software via GitHub releasen aan de client.
 
