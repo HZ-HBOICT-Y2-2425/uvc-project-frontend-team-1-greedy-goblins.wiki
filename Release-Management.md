@@ -1,0 +1,76 @@
+# Release Management
+
+![image](https://github.com/user-attachments/assets/f90a3cde-d9e0-44ec-ace0-6f1dfc9c4fee)
+
+## The software is released to the end user.
+
+Aan het einde van elke sprint zullen wij onze software via GitHub releasen aan de client.
+
+Dit doen we door onze code die tegen die tijd op de “Developer” branch staat te testen en dan naar de “Release” branch te sturen.
+
+## 1.2 Every release is based on well formatted user stories. 
+
+Elke release willen we één of meerdere user stories gaan uitwerken, de lijst van alle user stories die we in de backlog hebben staat bij paragraaf 2.2.
+
+Ons hoofd user story bepalen we tijdens de sprint planning en noteren deze in de notes:
+
+![image](https://github.com/user-attachments/assets/daa8a192-7e53-45ae-803a-1fa6e4fec682)
+
+## 1.3 A sprint planning is being held, and a sprint planning is made.
+
+Aan het begin van elke sprint houden we een sprint planning waarbij we de balangrijkste taken noteren en het doel van de sprint. Dit doel gaat gecombineerd met een User Story die we uit willen werken.
+
+Hierna kunnen we sub-taken uitschrijven en gaan verdelen, hiervoor gebruiken we het sprint boord op Notion.
+
+![image](https://github.com/user-attachments/assets/4eede9cf-958e-4d5a-83cc-37ca5e0774e9)
+
+## 1.4 The new software is smoke tested. 
+
+Voordat we de software naar de developer branch sturen op GitHub testen we de functionaliteit uiteraard, dit doen we vaak gewoon bij elkaar. Als iemand klaar is met zijn feature dan wordt een mede-student (binnen of buiten onze groep) gevraagd om het snel te testen, als er geen bugs zijn dan is het goed voor de rest van de app, als er nog wel bugs zijn dan moeten die eerst opgelost worden.
+
+## 2.1 A feature release has been realized  (***).
+
+Aan het eind van elke sprint leveren we onze coden op. Dit doen we door alle code die op de “development” branch staat te mergen op de release branch. Op deze branch testen we of alles werkt, en dat alle features die we nodig hebben voor de user story erin zitten.  Als dit allemaal goedgekeurd is dan sturen we de code door naar de ‘main’ branch.
+
+## 2.2 An overview exist of all released user stories (and in which release).
+
+In de excel sheet die bij paragraaf 2.3 wordt benoemd noteren we ook of we met een bepaalde user story bezig zijn en of deze al gereleased is. Hierna kunnen we in de tabel filteren en een overzicht zien van onze uitgewerkte user stories.
+
+![image](https://github.com/user-attachments/assets/a4888814-92a7-447e-8662-d64d31867670)
+
+## 2.3 The backlog contains all the items for a available development days per sprint * n sprints * m developers. (**)
+
+In totaal zullen we 3 sprints hebben waarin we 5 werkdagen hebben met 6 developers. Dit geeft ons: 3 * 5 * 6 —> 15 * 6 = 90 User Stories.
+
+Al deze user stories hebben we genoteerd in een excel sheet, een snapshot uit deze sheet is hieronder te zien.
+
+![image](https://github.com/user-attachments/assets/dc0bc92c-e20d-4034-b734-ee125d335a0c)
+
+![image](https://github.com/user-attachments/assets/4938ab4f-0c71-4800-ab4c-d26d3541b57e)
+
+## 2.4 The new software is tested locally (system test)
+
+In de pipeline zitten ook tests ingebouwd. Hierdoor kunnen we tests aan ons project toevoegen en deze worden dan automatisch getest zodra er een commit wordt gedaan op GitHub. Mocht het test resultaat negatief zijn dan krijg je een notificatie en kan de code niet gemerged worden, zodra de code is aangepast en de test slaagt dan kan pas de code gemerged worden.
+
+## 2.5 A release has been rolled-back to an earlier stable version. (***)
+
+Op dit moment (29-11-2024) hebben we nog geen release gedaan.
+
+Mocht het nodig zijn dan hebben we een “hotfix” branch bedacht in ons branching model voor deze scenario.
+
+## 2.6 A hotfix release has been realized (***) 
+
+Op dit moment (29-11-2024) hebben we nog geen release gedaan.
+
+Mocht het nodig zijn dan hebben we een “hotfix” branch bedacht in ons branching model voor deze scenario.
+
+## 2.7 Project documentation is updated for every release (to support onboarding a new developer/tester)
+
+Aan het eind van elke sprint willen we één dag inplannen om de documentatie te updaten, voor deze sprint hebben we de ERD en het Component diagram geupdate bijvoorbeeld.
+
+## 2.8 The new software is tested with the end user (acceptance test) 
+
+Voor de oplevering van het sprint report willen we ook testen gaan uitvoeren, dit gaan we doen op vrijdag of maandag, met minimaal 3 test personen. Bij de 1e sprint is er nog niet veel functionaliteit
+
+## 3.1 A (release schedule) planning is made for the long run, co-ordinated with the end user and developers.
+--
