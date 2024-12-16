@@ -1,0 +1,1 @@
+Hier komen alle routes en de voorbeelden van results van de API Calls per API die we lokaal hebben.
