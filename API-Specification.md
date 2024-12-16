@@ -60,4 +60,63 @@ Alle endpoints zullen beginnen met `/microservicemarket/`
 * **Query (optioneel)**:
   * name (string) - Naam van de categorie
 
+### Locaties
+#### <Sub categorie>
+* **Endpoint**: ``
+* **Method**: GET/POST/PUT/DELETE
+* **Omschrijving**: 
+* **Parameters**:
+  * Parameter (type) - 1
+
+#### <Sub categorie>
+* **Endpoint**: ``
+* **Method**: GET/POST/PUT/DELETE
+* **Omschrijving**: 
+* **Parameters**:
+  * Parameter (type) - 1
+
+#### <Sub categorie>
+* **Endpoint**: ``
+* **Method**: GET/POST/PUT/DELETE
+* **Omschrijving**: 
+* **Parameters**:
+  * Parameter (type) - 1
+
+#### <Sub categorie>
+* **Endpoint**: ``
+* **Method**: GET/POST/PUT/DELETE
+* **Omschrijving**: 
+* **Parameters**:
+  * Parameter (type) - 1
+
+#### <Sub categorie>
+* **Endpoint**: ``
+* **Method**: GET/POST/PUT/DELETE
+* **Omschrijving**: 
+* **Parameters**:
+  * Parameter (type) - 1
+
+### MarketInfo
+Deze call geeft een combinatie response van de Catgeroy en de Location databases, hierdoor kan je met één call alle info inzien die nodig is.
+#### <Sub categorie>
+* **Endpoint**: `/microservicemarket/MarketInfo`
+* **Method**: GET
+* **Omschrijving**: Krijg een lijst met alle Market's in de database. Elke markt heeft informatie uit de locaties en categorieën tabel.
+#### <Sub categorie>
+* **Endpoint**: `/microservicemarket/MarketInfo/:id`
+* **Method**: GET
+* **Omschrijving**: Krijg één specefieke markt te zien.
+* **Parameters**:
+  * id (int) - MarketInfo ID
+
+#### Favorieten
+* **Endpoint**: `/microservicemarket/changeBoolean/:id`
+* **Method**: PUT
+* **Omschrijving**: Met deze call verander je de value bij het'favorite' key-value pair.
+* **Parameters**:
+  * id (int) - MarketInfo ID
+* **Resultaat**:
+  1. `true` --> `false`
+  2. `false` --> `true`
+
 ## MicroserviceUser
