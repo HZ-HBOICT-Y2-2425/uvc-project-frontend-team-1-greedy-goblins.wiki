@@ -61,40 +61,44 @@ Alle endpoints zullen beginnen met `/microservicemarket/`
   * name (string) - Naam van de categorie
 
 ### Locaties
-#### <Sub categorie>
-* **Endpoint**: ``
-* **Method**: GET/POST/PUT/DELETE
-* **Omschrijving**: 
-* **Parameters**:
-  * Parameter (type) - 1
+#### Alle locaties
+* **Endpoint**: `/microservicemarket/locations`
+* **Method**: GET
+* **Omschrijving**: Een lijst van alle locaties in de database.
 
-#### <Sub categorie>
-* **Endpoint**: ``
-* **Method**: GET/POST/PUT/DELETE
-* **Omschrijving**: 
+#### Één specefieke locatie
+* **Endpoint**: `/microservicemarket/location/:id`
+* **Method**: GET
+* **Omschrijving**: Krijg één specefieke locatie te zien.
 * **Parameters**:
-  * Parameter (type) - 1
+  * ID (int) - Location ID
 
-#### <Sub categorie>
-* **Endpoint**: ``
-* **Method**: GET/POST/PUT/DELETE
-* **Omschrijving**: 
-* **Parameters**:
-  * Parameter (type) - 1
+#### Voeg een locatie toe
+* **Endpoint**: `/microservicemarket/location/add`
+* **Method**: POST
+* **Omschrijving**: Voeg een nieuwe locatie toe door middel van een query-call.
+* **Query**:
+  * name (string) - Naam van de locatie
+  * desc (string) - Beschrijving van de locatie waar de markt zich bevindt.
+  * adress (string) - Locatie van de markt
 
-#### <Sub categorie>
-* **Endpoint**: ``
-* **Method**: GET/POST/PUT/DELETE
-* **Omschrijving**: 
+#### Verwijder één locatie
+* **Endpoint**: `/microservicemarket/location/delete/:id`
+* **Method**: DELETE
+* **Omschrijving**: Verijwder één locatie uit de database.
 * **Parameters**:
-  * Parameter (type) - 1
+  * id (int) - Location ID
 
-#### <Sub categorie>
-* **Endpoint**: ``
-* **Method**: GET/POST/PUT/DELETE
-* **Omschrijving**: 
+#### Update één locatie
+* **Endpoint**: `/microservicemarket/location/update/:id`
+* **Method**: PUT
+* **Omschrijving**: Update één locatie door middel van een query-call.
 * **Parameters**:
-  * Parameter (type) - 1
+  * id (int) - Location ID
+* **Query (optioneel)**:
+  * name (string) - Naam van de locatie
+  * desc (string) - Beschrijving van de locatie waar de markt zich bevindt.
+  * adress (string) - Locatie van de markt
 
 ### MarketInfo
 Deze call geeft een combinatie response van de Catgeroy en de Location databases, hierdoor kan je met één call alle info inzien die nodig is.
