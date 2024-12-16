@@ -102,11 +102,12 @@ Alle endpoints zullen beginnen met `/microservicemarket/`
 
 ### MarketInfo
 Deze call geeft een combinatie response van de Catgeroy en de Location databases, hierdoor kan je met één call alle info inzien die nodig is.
-#### <Sub categorie>
+#### Alle Markets
 * **Endpoint**: `/microservicemarket/MarketInfo`
 * **Method**: GET
 * **Omschrijving**: Krijg een lijst met alle Market's in de database. Elke markt heeft informatie uit de locaties en categorieën tabel.
-#### <Sub categorie>
+
+#### Éen specefieke Market
 * **Endpoint**: `/microservicemarket/MarketInfo/:id`
 * **Method**: GET
 * **Omschrijving**: Krijg één specefieke markt te zien.
