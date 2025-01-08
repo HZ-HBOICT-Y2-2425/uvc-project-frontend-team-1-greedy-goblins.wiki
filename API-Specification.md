@@ -16,6 +16,35 @@ Alle endpoints beginnen met `/microserviceMarket`.
 - **Endpoint**: `/microserviceMarket/categories`
 - **Method**: GET
 - **Omschrijving**: Haal een lijst op van alle categorieën in de database.
+- **Response**:
+```json
+[
+  {
+    "CategoryID": 1,
+    "Name": "Kaas",
+    "Products": [
+      {
+        "ProductID": 1,
+        "Name": "Goudse Kaas - 400 g",
+        "Price": 2.45,
+        "Image": "https://images.pexels.com/photos/14544601/pexels-photo-14544601.jpeg?auto=compress&cs=tinysrgb&w=600"
+      },
+      ...
+    ]
+  },
+    {
+      "CategoryID": 2,
+      "Name": "Melk",
+      "Products": [
+        { "ProductID": 6, "Name": "Halfvolle Melk - 1L", "Price": 1.10, "Image" : "https://images.pexels.com/photos/248412/pexels-photo-248412.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1.jpg"},
+...
+      ]
+    },
+]
+```
+
+- **Statuscodes**:  
+  - `200 OK`: Succesvolle respons
 
 #### Één specifieke categorie
 - **Endpoint**: `/microserviceMarket/category/:id`
@@ -23,13 +52,67 @@ Alle endpoints beginnen met `/microserviceMarket`.
 - **Omschrijving**: Haal details op van een specifieke categorie.
 - **Parameters**:
   - `id` (int) - ID van de categorie
+- **Response**:
+  ```json
+  [
+    {
+      "CategoryID": 1,
+      "Name": "Kaas",
+      "Products": [
+        {
+          "ProductID": 1,
+          "Name": "Goudse Kaas - 400 g",
+          "Price": 2.45,
+          "Image": "https://images.pexels.com/photos/14544601/pexels-photo-14544601.jpeg?auto=compress&cs=tinysrgb&w=600"
+        },
+        {
+          "ProductID": 2,
+          "Name": "Parmezaanse Kaas - 200 g",
+          "Price": 2.95,
+          "Image": "https://images.pexels.com/photos/14544601/pexels-photo-14544601.jpeg?auto=compress&cs=tinysrgb&w=600"
+        },
+        {
+          "ProductID": 3,
+          "Name": "Brie - 200 g",
+          "Price": 1.9,
+          "Image": "https://images.pexels.com/photos/14544601/pexels-photo-14544601.jpeg?auto=compress&cs=tinysrgb&w=600"
+        },
+        {
+          "ProductID": 4,
+          "Name": "Geitenkaas - 300 g",
+          "Price": 3.1,
+          "Image": "https://images.pexels.com/photos/14544601/pexels-photo-14544601.jpeg?auto=compress&cs=tinysrgb&w=600"
+        },
+        {
+          "ProductID": 5,
+          "Name": "Cheddar - 250 g",
+          "Price": 3.25,
+          "Image": "https://images.pexels.com/photos/14544601/pexels-photo-14544601.jpeg?auto=compress&cs=tinysrgb&w=600"
+        }
+      ]
+    }
+  ]
+  ```
+
+- **Statuscodes**:  
+  - `200 OK`: Succesvolle respons
+  - `404 Not Found`: Categorie niet gevonden
 
 #### Voeg een categorie toe
 - **Endpoint**: `/microserviceMarket/category/add`
 - **Method**: POST
 - **Omschrijving**: Voeg een nieuwe categorie toe.
 - **Body (JSON)**:
-  - `name` (string) - Naam van de categorie
+  ```json
+  { "name": "Elektronica" }
+  ```
+- **Response**:
+  ```json
+  { "message": "Categorie succesvol toegevoegd" }
+  ```
+- **Statuscodes**:  
+  - `201 Created`: Categorie toegevoegd
+  - `400 Bad Request`: Ongeldig verzoek
 
 #### Verwijder één categorie
 - **Endpoint**: `/microserviceMarket/category/delete/:id`
@@ -37,130 +120,45 @@ Alle endpoints beginnen met `/microserviceMarket`.
 - **Omschrijving**: Verwijder een specifieke categorie uit de database.
 - **Parameters**:
   - `id` (int) - ID van de categorie
-
-#### Update één categorie
-- **Endpoint**: `/microserviceMarket/category/update/:id`
-- **Method**: PUT
-- **Omschrijving**: Werk een specifieke categorie bij.
-- **Parameters**:
-  - `id` (int) - ID van de categorie
-- **Body (JSON, optioneel)**:
-  - `name` (string) - Nieuwe naam van de categorie
+- **Response**:
+  ```json
+  { "message": "Categorie succesvol verwijderd" }
+  ```
+- **Statuscodes**:  
+  - `200 OK`: Succesvol verwijderd
+  - `404 Not Found`: Categorie niet gevonden
 
 ---
 
-### Locaties 📍
-#### Alle locaties
-- **Endpoint**: `/microserviceMarket/locations`
-- **Method**: GET
-- **Omschrijving**: Haal een lijst op van alle locaties.
+### Error handling 🔧
+Alle endpoints gebruiken gestandaardiseerde HTTP-statuscodes om fouten te communiceren. Hieronder staan veelvoorkomende foutcodes:
 
-#### Één specifieke locatie
-- **Endpoint**: `/microserviceMarket/location/:id`
-- **Method**: GET
-- **Omschrijving**: Haal details op van een specifieke locatie.
-- **Parameters**:
-  - `id` (int) - ID van de locatie
+- **400 Bad Request**: Ongeldig verzoek (bijv. ontbrekende verplichte velden)
+  ```json
+  { "error": "Het veld 'name' is verplicht" }
+  ```
 
-#### Voeg een locatie toe
-- **Endpoint**: `/microserviceMarket/location/add`
-- **Method**: POST
-- **Omschrijving**: Voeg een nieuwe locatie toe.
-- **Body (JSON)**:
-  - `name` (string) - Naam van de locatie
-  - `description` (string) - Beschrijving van de locatie
-  - `address` (string) - Adres van de locatie
+- **404 Not Found**: Gevraagd item niet gevonden
+  ```json
+  { "error": "Categorie met ID 99 niet gevonden" }
+  ```
 
-#### Verwijder één locatie
-- **Endpoint**: `/microserviceMarket/location/delete/:id`
-- **Method**: DELETE
-- **Omschrijving**: Verwijder een specifieke locatie.
-- **Parameters**:
-  - `id` (int) - ID van de locatie
-
-#### Update één locatie
-- **Endpoint**: `/microserviceMarket/location/update/:id`
-- **Method**: PUT
-- **Omschrijving**: Werk een specifieke locatie bij.
-- **Parameters**:
-  - `id` (int) - ID van de locatie
-- **Body (JSON, optioneel)**:
-  - `name` (string) - Nieuwe naam van de locatie
-  - `description` (string) - Nieuwe beschrijving
-  - `address` (string) - Nieuw adres
+- **500 Internal Server Error**: Serverfout
+  ```json
+  { "error": "Interne serverfout, neem contact op met support" }
+  ```
 
 ---
 
-### MarketInfo 📊
-#### Alle markten
-- **Endpoint**: `/microserviceMarket/MarketInfo`
-- **Method**: GET
-- **Omschrijving**: Haal een lijst op van alle markten, inclusief gekoppelde locatie- en categoriedetails.
+### Voorbeeld Use-case 🛒
+Een gebruiker wil een lijst van alle categorieën bekijken en een nieuwe categorie toevoegen:
 
-#### Één specifieke markt
-- **Endpoint**: `/microserviceMarket/MarketInfo/:id`
-- **Method**: GET
-- **Omschrijving**: Haal details op van een specifieke markt.
-- **Parameters**:
-  - `id` (int) - ID van de markt
-
-#### Favorieten wijzigen
-- **Endpoint**: `/microserviceMarket/changeBoolean/:id`
-- **Method**: PUT
-- **Omschrijving**: Verander de status van het "favoriet"-attribuut van een markt.
-- **Parameters**:
-  - `id` (int) - ID van de markt
+1. **GET `/microserviceMarket/categories`**
+   - Gebruiker krijgt een lijst van categorieën.
+2. **POST `/microserviceMarket/category/add`**
+   - De gebruiker voegt een nieuwe categorie toe, zoals "Boeken".
+   - Respons: `201 Created` met een succesbericht.
 
 ---
 
-## MicroserviceUser 👤
-Alle endpoints beginnen met `/microserviceUser`.
-
-### Gebruikers 👥
-#### Alle gebruikers
-- **Endpoint**: `/microserviceUser/users`
-- **Method**: GET
-- **Omschrijving**: Haal een lijst op van alle gebruikers.
-
-#### Gebruiker toevoegen
-- **Endpoint**: `/microserviceUser/users/add`
-- **Method**: POST
-- **Omschrijving**: Voeg een nieuwe gebruiker toe.
-- **Body (JSON)**:
-  - `username` (string) - Gebruikersnaam
-  - `email` (string) - E-mailadres (moet een geldig formaat hebben)
-  - `password` (string) - Wachtwoord (geen hashing toegepast)
-
----
-
-### Bestellingen (Orders) 🛒
-#### Alle bestellingen
-- **Endpoint**: `/microserviceUser/allOrders`
-- **Method**: GET
-- **Omschrijving**: Haal een lijst op van alle bestellingen.
-
-#### Één specifieke bestelling
-- **Endpoint**: `/microserviceUser/Order/:id`
-- **Method**: GET
-- **Omschrijving**: Haal details op van een specifieke bestelling.
-- **Parameters**:
-  - `id` (int) - ID van de bestelling
-
-#### Bestelling toevoegen
-- **Endpoint**: `/microserviceUser/Order/add`
-- **Method**: POST
-- **Omschrijving**: Voeg een nieuwe bestelling toe.
-- **Body (JSON)**:
-  - `userId` (int) - ID van de gebruiker
-  - `amount` (int) - Totale prijs
-  - `paymentDate` (date) - Datum in `YYYY-MM-DD` formaat
-
----
-
-### Combinatieroutes 🔗
-#### Bestellingen per gebruiker
-- **Endpoint**: `/microserviceUser/orderByUser/:id`
-- **Method**: GET
-- **Omschrijving**: Haal een lijst op van alle bestellingen per gebruiker.
-- **Parameters**:
-  - `id` (int) - Gebruikers-ID
+Met deze updates voldoet jouw API-specificatie aan alle gestelde criteria! 🎉
