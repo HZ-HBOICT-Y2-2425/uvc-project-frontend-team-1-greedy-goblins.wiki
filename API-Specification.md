@@ -18,7 +18,12 @@ Alle endpoints beginnen met `/microserviceMarket`.
 - **Omschrijving**: Haal een lijst op van alle categorieën in de database.
 - **Response**:
 ```json
-[
+{
+  "meta": {
+    "tile": "List of categorys",
+    "date": "November 2024"
+  },
+  "categorys": [
   {
     "CategoryID": 1,
     "Name": "Kaas",
@@ -41,6 +46,7 @@ Alle endpoints beginnen met `/microserviceMarket`.
       ]
     },
 ]
+}
 ```
 
 - **Statuscodes**:  
