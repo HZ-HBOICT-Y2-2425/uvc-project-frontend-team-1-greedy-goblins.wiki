@@ -1,170 +1,166 @@
-<!-- Dit is een template voor het format per URL
-
-### <Hoofd categorie>
-#### <Sub categorie>
-* **Endpoint**: ``
-* **Method**: GET/POST/PUT/DELETE
-* **Omschrijving**: 
-* **Parameters**:
-  * Parameter (type) - 1
--->
-
 # LG Hub API Documentation
-In dit bestand staan
 
-## Basis URL (API Gateway)
-Alle endpoints benoemed in dit artikel zullen opgeroepen worden via een gateway dit te bereiken is via de volgende URL:
-
+## Basis URL (API Gateway) 🌐
+Alle endpoints in dit document worden aangeroepen via de volgende gateway-URL:  
 `http://localhost:3010`
 
-Alle responses zijn in een JSON format.
+Alle responses zijn in JSON-formaat.
 
-***
+---
 
-## MicroserviceMarket
-Alle endpoints zullen beginnen met `/microserviceMarket`
+## MicroserviceMarket 📦
+Alle endpoints beginnen met `/microserviceMarket`.
 
-### Categories
+### Categories 📁
 #### Alle categorieën
-* **Endpoint**: `/microserviceMarket/categorys`
-* **Method**: GET
-* **Omschrijving**: Krijg een lijst met alle categorien in de database.
+- **Endpoint**: `/microserviceMarket/categories`
+- **Method**: GET
+- **Omschrijving**: Haal een lijst op van alle categorieën in de database.
 
-#### Één specefieke categorie
-* **Endpoint**: `/microserviceMarket/category/:id`
-* **Method**: GET
-* **Omschrijving**: Krijg informatie over één specefieke categorie
-* **Parameters**:
-  * `id` (int) - Category ID
+#### Één specifieke categorie
+- **Endpoint**: `/microserviceMarket/category/:id`
+- **Method**: GET
+- **Omschrijving**: Haal details op van een specifieke categorie.
+- **Parameters**:
+  - `id` (int) - ID van de categorie
 
 #### Voeg een categorie toe
-* **Endpoint**: `/microserviceMarket/category/add`
-* **Method**: POST
-* **Omschrijving**: Voeg een nieuwe category toe doormiddel van een query-call.
-* **Query**:
-  * name (string) - Naam van de categorie
+- **Endpoint**: `/microserviceMarket/category/add`
+- **Method**: POST
+- **Omschrijving**: Voeg een nieuwe categorie toe.
+- **Body (JSON)**:
+  - `name` (string) - Naam van de categorie
 
-#### Verwijder één categoerie
-* **Endpoint**: `/microserviceMarket/category/delete/:id`
-* **Method**: DELETE
-* **Omschrijving**: Hiermee kun je één specefieke ID verwijderen uit de database.
-* **Parameters**:
-  * id (int) - Category ID
+#### Verwijder één categorie
+- **Endpoint**: `/microserviceMarket/category/delete/:id`
+- **Method**: DELETE
+- **Omschrijving**: Verwijder een specifieke categorie uit de database.
+- **Parameters**:
+  - `id` (int) - ID van de categorie
 
 #### Update één categorie
-* **Endpoint**: `/microserviceMarket/category/update/:id`
-* **Method**: PUT
-* **Omschrijving**: Update een category toe doormiddel van een query-call.
-* **Parameters**:
-  * id (int) - Category ID
-* **Query (optioneel)**:
-  * name (string) - Naam van de categorie
+- **Endpoint**: `/microserviceMarket/category/update/:id`
+- **Method**: PUT
+- **Omschrijving**: Werk een specifieke categorie bij.
+- **Parameters**:
+  - `id` (int) - ID van de categorie
+- **Body (JSON, optioneel)**:
+  - `name` (string) - Nieuwe naam van de categorie
 
-### Locaties
+---
+
+### Locaties 📍
 #### Alle locaties
-* **Endpoint**: `/microserviceMarket/locations`
-* **Method**: GET
-* **Omschrijving**: Een lijst van alle locaties in de database.
+- **Endpoint**: `/microserviceMarket/locations`
+- **Method**: GET
+- **Omschrijving**: Haal een lijst op van alle locaties.
 
-#### Één specefieke locatie
-* **Endpoint**: `/microserviceMarket/location/:id`
-* **Method**: GET
-* **Omschrijving**: Krijg één specefieke locatie te zien.
-* **Parameters**:
-  * ID (int) - Location ID
+#### Één specifieke locatie
+- **Endpoint**: `/microserviceMarket/location/:id`
+- **Method**: GET
+- **Omschrijving**: Haal details op van een specifieke locatie.
+- **Parameters**:
+  - `id` (int) - ID van de locatie
 
 #### Voeg een locatie toe
-* **Endpoint**: `/microserviceMarket/location/add`
-* **Method**: POST
-* **Omschrijving**: Voeg een nieuwe locatie toe door middel van een query-call.
-* **Query**:
-  * name (string) - Naam van de locatie
-  * desc (string) - Beschrijving van de locatie waar de markt zich bevindt.
-  * adress (string) - Locatie van de markt
+- **Endpoint**: `/microserviceMarket/location/add`
+- **Method**: POST
+- **Omschrijving**: Voeg een nieuwe locatie toe.
+- **Body (JSON)**:
+  - `name` (string) - Naam van de locatie
+  - `description` (string) - Beschrijving van de locatie
+  - `address` (string) - Adres van de locatie
 
 #### Verwijder één locatie
-* **Endpoint**: `/microserviceMarket/location/delete/:id`
-* **Method**: DELETE
-* **Omschrijving**: Verijwder één locatie uit de database.
-* **Parameters**:
-  * id (int) - Location ID
+- **Endpoint**: `/microserviceMarket/location/delete/:id`
+- **Method**: DELETE
+- **Omschrijving**: Verwijder een specifieke locatie.
+- **Parameters**:
+  - `id` (int) - ID van de locatie
 
 #### Update één locatie
-* **Endpoint**: `/microserviceMarket/location/update/:id`
-* **Method**: PUT
-* **Omschrijving**: Update één locatie door middel van een query-call.
-* **Parameters**:
-  * id (int) - Location ID
-* **Query (optioneel)**:
-  * name (string) - Naam van de locatie
-  * desc (string) - Beschrijving van de locatie waar de markt zich bevindt.
-  * adress (string) - Locatie van de markt
+- **Endpoint**: `/microserviceMarket/location/update/:id`
+- **Method**: PUT
+- **Omschrijving**: Werk een specifieke locatie bij.
+- **Parameters**:
+  - `id` (int) - ID van de locatie
+- **Body (JSON, optioneel)**:
+  - `name` (string) - Nieuwe naam van de locatie
+  - `description` (string) - Nieuwe beschrijving
+  - `address` (string) - Nieuw adres
 
-### MarketInfo
-Deze call geeft een combinatie response van de Catgeroy en de Location databases, hierdoor kan je met één call alle info inzien die nodig is.
-#### Alle Markets
-* **Endpoint**: `/microserviceMarket/MarketInfo`
-* **Method**: GET
-* **Omschrijving**: Krijg een lijst met alle Market's in de database. Elke markt heeft informatie uit de locaties en categorieën tabel.
+---
 
-#### Éen specefieke Market
-* **Endpoint**: `/microserviceMarket/MarketInfo/:id`
-* **Method**: GET
-* **Omschrijving**: Krijg één specefieke markt te zien.
-* **Parameters**:
-  * id (int) - MarketInfo ID
+### MarketInfo 📊
+#### Alle markten
+- **Endpoint**: `/microserviceMarket/MarketInfo`
+- **Method**: GET
+- **Omschrijving**: Haal een lijst op van alle markten, inclusief gekoppelde locatie- en categoriedetails.
 
-#### Favorieten
-* **Endpoint**: `/microserviceMarket/changeBoolean/:id`
-* **Method**: PUT
-* **Omschrijving**: Met deze call verander je de value bij het'favorite' key-value pair.
-* **Parameters**:
-  * id (int) - MarketInfo ID
-* **Resultaat**:
-  1. `true` --> `false`
-  2. `false` --> `true`
+#### Één specifieke markt
+- **Endpoint**: `/microserviceMarket/MarketInfo/:id`
+- **Method**: GET
+- **Omschrijving**: Haal details op van een specifieke markt.
+- **Parameters**:
+  - `id` (int) - ID van de markt
 
-## MicroserviceUser
-Alle endpoints zullen beginnen met `/microserviceUser`
+#### Favorieten wijzigen
+- **Endpoint**: `/microserviceMarket/changeBoolean/:id`
+- **Method**: PUT
+- **Omschrijving**: Verander de status van het "favoriet"-attribuut van een markt.
+- **Parameters**:
+  - `id` (int) - ID van de markt
 
-### Gebruikers
+---
+
+## MicroserviceUser 👤
+Alle endpoints beginnen met `/microserviceUser`.
+
+### Gebruikers 👥
 #### Alle gebruikers
-* **Endpoint**: `/microserviceUser/users`
-* **Method**: GET
-* **Omschrijving**: Hiermee krijg je een lijst van alle gebruikers in de database.
+- **Endpoint**: `/microserviceUser/users`
+- **Method**: GET
+- **Omschrijving**: Haal een lijst op van alle gebruikers.
 
 #### Gebruiker toevoegen
-* **Endpoint**: `/microserviceUser/users/add`
-* **Method**: POST
-* **Omschrijving**: Hiermee kan je een nieuwe gebruiker toevoegen door middel van een query-call.
-* **Query**:
-  * Username (string) - Naam van de gebruiker.
-  * Email (string) - Email van de gebruiker, moet een geldig email address zijn (moet een "@" bevatten en afsluiten met ".XYZ").
-  * Password (string) - Wachtwoord van de gebruiker, er zal geen "Hash" worden toegepast.
+- **Endpoint**: `/microserviceUser/users/add`
+- **Method**: POST
+- **Omschrijving**: Voeg een nieuwe gebruiker toe.
+- **Body (JSON)**:
+  - `username` (string) - Gebruikersnaam
+  - `email` (string) - E-mailadres (moet een geldig formaat hebben)
+  - `password` (string) - Wachtwoord (geen hashing toegepast)
 
+---
 
-### Bestellingen (Orders)
+### Bestellingen (Orders) 🛒
 #### Alle bestellingen
-* **Endpoint**: `/microserviceUser/allOrders`
-* **Method**: GET
-* **Omschrijving**: Krijg een lijst met alle bestellingen in de database.
-#### Één specefieke bestelling
-* **Endpoint**: `/microserviceUser/Order/:id`
-* **Method**: GET
-* **Omschrijving**: Krijg één specefieke bestelling te zien ipv van de hele lijst.
-* **Parameters**:
-  * id (int) - Order ID
-#### Toevoegen van een bestelling
-* **Endpoint**: `/microserviceUser/Order/add`
-* **Method**: POST
-* **Omschrijving**: Hiermee kan je een bestelling toevoegen aan de database via een query-call. [body?]
-* **Query**:
-  * UserID (int) - ID van de gebruiker aan wie je deze bestelling wilt koppelen.
-  * Amount (int) - Totale kosten/prijs van de bestelling.
-  * PaymentDate (date) - YYYY-MM-DD, Voeg de datum toe van wanneer de bestelling heeft plaatsgevonden.
+- **Endpoint**: `/microserviceUser/allOrders`
+- **Method**: GET
+- **Omschrijving**: Haal een lijst op van alle bestellingen.
 
-### CombinatieRoutes
-#### Bestelling per Gebruiker
-* **Endpoint**: `/microserviceUser/orderByUser/:id`
-* **Method**: GET
-* **Omschrijving**: Hiermee krijg je een lijst van alle gebruikers met de bijbehorende bestellingen, het is een combinatie van de "Users" en "Orders" tabel.
+#### Één specifieke bestelling
+- **Endpoint**: `/microserviceUser/Order/:id`
+- **Method**: GET
+- **Omschrijving**: Haal details op van een specifieke bestelling.
+- **Parameters**:
+  - `id` (int) - ID van de bestelling
+
+#### Bestelling toevoegen
+- **Endpoint**: `/microserviceUser/Order/add`
+- **Method**: POST
+- **Omschrijving**: Voeg een nieuwe bestelling toe.
+- **Body (JSON)**:
+  - `userId` (int) - ID van de gebruiker
+  - `amount` (int) - Totale prijs
+  - `paymentDate` (date) - Datum in `YYYY-MM-DD` formaat
+
+---
+
+### Combinatieroutes 🔗
+#### Bestellingen per gebruiker
+- **Endpoint**: `/microserviceUser/orderByUser/:id`
+- **Method**: GET
+- **Omschrijving**: Haal een lijst op van alle bestellingen per gebruiker.
+- **Parameters**:
+  - `id` (int) - Gebruikers-ID
