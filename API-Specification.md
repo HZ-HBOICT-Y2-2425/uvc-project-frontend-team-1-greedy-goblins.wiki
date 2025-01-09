@@ -16,7 +16,8 @@ Alle endpoints beginnen met `/microserviceMarket`.
 
 ### Categories 📁
 #### Alle categorieën
-- **Endpoint**: `/microserviceMarket/categories`
+- **Endpoint**: `GET /microserviceMarket/categories`
+  - Volledige URI: `GET http://localhost:3010/microserviceMarket/categories`
 - **Method**: GET
 - **Omschrijving**: Haal een lijst op van alle categorieën in de database.
 <details>
@@ -60,6 +61,7 @@ Alle endpoints beginnen met `/microserviceMarket`.
 
 #### Één specifieke categorie
 - **Endpoint**: `/microserviceMarket/categories/:id`
+  - Volledige URI: `GET http://localhost:3010/microserviceMarket/categories/:id`
 - **Method**: GET
 - **Omschrijving**: Haal details op van een specifieke categorie.
 - **Parameters**:
@@ -115,6 +117,7 @@ Alle endpoints beginnen met `/microserviceMarket`.
 
 #### Voeg een categorie toe
 - **Endpoint**: `/microserviceMarket/categories`
+  - Volledige URI: `POST http://localhost:3010/microserviceMarket/categories`
 - **Method**: POST
 - **Omschrijving**: Voeg een nieuwe categorie toe.
 - **Body (JSON)**:
@@ -131,6 +134,7 @@ Alle endpoints beginnen met `/microserviceMarket`.
 
 #### Verwijder één categorie
 - **Endpoint**: `/microserviceMarket/categories/:id`
+  - Volledige URI: `DELETE http://localhost:3010/microserviceMarket/categories/:id`
 - **Method**: DELETE
 - **Omschrijving**: Verwijder een specifieke categorie uit de database.
 - **Parameters**:
