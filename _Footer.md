@@ -1,1 +1,1 @@
-Team 1 - Greedy Goblins
+Team 1 - Greedy Goblins (**LGHub**)
