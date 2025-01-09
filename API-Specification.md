@@ -53,7 +53,7 @@ Alle endpoints beginnen met `/microserviceMarket`.
   - `200 OK`: Succesvolle respons
 
 #### Één specifieke categorie
-- **Endpoint**: `/microserviceMarket/category/:id`
+- **Endpoint**: `/microserviceMarket/categories/:id`
 - **Method**: GET
 - **Omschrijving**: Haal details op van een specifieke categorie.
 - **Parameters**:
@@ -105,7 +105,7 @@ Alle endpoints beginnen met `/microserviceMarket`.
   - `404 Not Found`: Categorie niet gevonden
 
 #### Voeg een categorie toe
-- **Endpoint**: `/microserviceMarket/category/add`
+- **Endpoint**: `/microserviceMarket/categories`
 - **Method**: POST
 - **Omschrijving**: Voeg een nieuwe categorie toe.
 - **Body (JSON)**:
@@ -121,7 +121,7 @@ Alle endpoints beginnen met `/microserviceMarket`.
   - `400 Bad Request`: Ongeldig verzoek
 
 #### Verwijder één categorie
-- **Endpoint**: `/microserviceMarket/category/delete/:id`
+- **Endpoint**: `/microserviceMarket/categories/:id`
 - **Method**: DELETE
 - **Omschrijving**: Verwijder een specifieke categorie uit de database.
 - **Parameters**:
