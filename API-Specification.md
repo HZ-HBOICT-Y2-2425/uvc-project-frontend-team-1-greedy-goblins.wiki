@@ -8,6 +8,9 @@ Alle responses zijn in JSON-formaat.
 
 ---
 
+<details>
+  <summary>MicroserviceMarket</summary>
+
 ## MicroserviceMarket 📦
 Alle endpoints beginnen met `/microserviceMarket`.
 
@@ -16,7 +19,9 @@ Alle endpoints beginnen met `/microserviceMarket`.
 - **Endpoint**: `/microserviceMarket/categories`
 - **Method**: GET
 - **Omschrijving**: Haal een lijst op van alle categorieën in de database.
-- **Response**:
+<details>
+  <summary>JSON Respons</summary>
+
 ```json
 {
   "meta": {
@@ -48,6 +53,7 @@ Alle endpoints beginnen met `/microserviceMarket`.
 ]
 }
 ```
+</details>
 
 - **Statuscodes**:  
   - `200 OK`: Succesvolle respons
@@ -58,7 +64,9 @@ Alle endpoints beginnen met `/microserviceMarket`.
 - **Omschrijving**: Haal details op van een specifieke categorie.
 - **Parameters**:
   - `id` (int) - ID van de categorie
-- **Response**:
+<details>
+  <summary>JSON Respons</summary>
+
   ```json
   [
     {
@@ -99,6 +107,7 @@ Alle endpoints beginnen met `/microserviceMarket`.
     }
   ]
   ```
+</details>
 
 - **Statuscodes**:  
   - `200 OK`: Succesvolle respons
@@ -161,10 +170,10 @@ Een gebruiker wil een lijst van alle categorieën bekijken en een nieuwe categor
 
 1. **GET `/microserviceMarket/categories`**
    - Gebruiker krijgt een lijst van categorieën.
-2. **POST `/microserviceMarket/category/add`**
+2. **POST `/microserviceMarket/categories`**
    - De gebruiker voegt een nieuwe categorie toe, zoals "Boeken".
    - Respons: `201 Created` met een succesbericht.
 
 ---
 
-Met deze updates voldoet jouw API-specificatie aan alle gestelde criteria! 🎉
+</details>
