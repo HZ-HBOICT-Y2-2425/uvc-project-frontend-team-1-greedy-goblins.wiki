@@ -11,11 +11,11 @@ Alle responses zijn in JSON-formaat.
 <details>
   <summary>MicroserviceMarket</summary>
 
-## MicroserviceMarket 📦
 Alle endpoints beginnen met `/microserviceMarket`.
 
-### Categories 📁
-#### Alle categorieën
+**Categories 📁**
+
+**Alle categorieën**
 - **Endpoint**: `GET /microserviceMarket/categories`
   - Volledige URI: `GET http://localhost:3010/microserviceMarket/categories`
 - **Method**: GET
@@ -59,7 +59,7 @@ Alle endpoints beginnen met `/microserviceMarket`.
 - **Statuscodes**:  
   - `200 OK`: Succesvolle respons
 
-#### Één specifieke categorie
+**Één specifieke categorie**
 - **Endpoint**: `/microserviceMarket/categories/:id`
   - Volledige URI: `GET http://localhost:3010/microserviceMarket/categories/:id`
 - **Method**: GET
@@ -115,7 +115,7 @@ Alle endpoints beginnen met `/microserviceMarket`.
   - `200 OK`: Succesvolle respons
   - `404 Not Found`: Categorie niet gevonden
 
-#### Voeg een categorie toe
+**Voeg een categorie toe**
 - **Endpoint**: `/microserviceMarket/categories`
   - Volledige URI: `POST http://localhost:3010/microserviceMarket/categories`
 - **Method**: POST
@@ -132,7 +132,7 @@ Alle endpoints beginnen met `/microserviceMarket`.
   - `201 Created`: Categorie toegevoegd
   - `400 Bad Request`: Ongeldig verzoek
 
-#### Verwijder één categorie
+**Verwijder één categorie**
 - **Endpoint**: `/microserviceMarket/categories/:id`
   - Volledige URI: `DELETE http://localhost:3010/microserviceMarket/categories/:id`
 - **Method**: DELETE
@@ -149,7 +149,7 @@ Alle endpoints beginnen met `/microserviceMarket`.
 
 ---
 
-### Error handling 🔧
+**Error handling 🔧**
 Alle endpoints gebruiken gestandaardiseerde HTTP-statuscodes om fouten te communiceren. Hieronder staan veelvoorkomende foutcodes:
 
 - **400 Bad Request**: Ongeldig verzoek (bijv. ontbrekende verplichte velden)
@@ -169,7 +169,7 @@ Alle endpoints gebruiken gestandaardiseerde HTTP-statuscodes om fouten te commun
 
 ---
 
-### Voorbeeld Use-case 🛒
+**Voorbeeld Use-case 🛒**
 Een gebruiker wil een lijst van alle categorieën bekijken en een nieuwe categorie toevoegen:
 
 1. **GET `/microserviceMarket/categories`**
@@ -193,7 +193,102 @@ Een gebruiker wil een lijst van alle categorieën bekijken en een nieuwe categor
 
 # MicroserviceCards
 <details>
-<summary>MicroserviceCards</summary>
+<summary>MicroserviceCard</summary>
+
+**Collecties**
+- **Endpoint**: `GET /microserviceCard/categories`
+  - Volledige URI: `GET http://localhost:3010/microserviceCard/categories`
+- **Method**: GET
+- **Omschrijving**: Haal een lijst op van alle categorieën in de database.
+<details>
+  <summary>JSON Respons</summary>
+
+```json
+```
+</details>
+
+- **Statuscodes**:  
+  - `200 OK`: Succesvolle respons
+
+**Collecties**
+- **Endpoint**: `GET /microserviceCard/categories`
+  - Volledige URI: `GET http://localhost:3010/microserviceCard/categories`
+- **Method**: GET
+- **Omschrijving**: Haal een lijst op van alle categorieën in de database.
+<details>
+  <summary>JSON Respons</summary>
+
+```json
+```
+</details>
+
+- **Statuscodes**:  
+  - `200 OK`: Succesvolle respons
+
+**Collecties**
+- **Endpoint**: `GET /microserviceCard/categories`
+  - Volledige URI: `GET http://localhost:3010/microserviceCard/categories`
+- **Method**: GET
+- **Omschrijving**: Haal een lijst op van alle categorieën in de database.
+<details>
+  <summary>JSON Respons</summary>
+
+```json
+```
+</details>
+
+- **Statuscodes**:  
+  - `200 OK`: Succesvolle respons
+
+**Collecties**
+- **Endpoint**: `GET /microserviceCard/categories`
+  - Volledige URI: `GET http://localhost:3010/microserviceCard/categories`
+- **Method**: GET
+- **Omschrijving**: Haal een lijst op van alle categorieën in de database.
+<details>
+  <summary>JSON Respons</summary>
+
+```json
+```
+</details>
+
+- **Statuscodes**:  
+  - `200 OK`: Succesvolle respons
+
+**Collecties**
+- **Endpoint**: `GET /microserviceCard/categories`
+  - Volledige URI: `GET http://localhost:3010/microserviceCard/categories`
+- **Method**: GET
+- **Omschrijving**: Haal een lijst op van alle categorieën in de database.
+<details>
+  <summary>JSON Respons</summary>
+
+```json
+```
+</details>
+
+- **Statuscodes**:  
+  - `200 OK`: Succesvolle respons
+
+**Collecties**
+- **Endpoint**: `POST/microserviceCard/getCode`
+  - Volledige URI: `POST http://localhost:3010/microserviceCard/getCode`
+- **Method**: POST
+- **Omschrijving**: Genereer een "discount" code en plaats die in de database.
+<details>
+  <summary>JSON Respons</summary>
+
+```json
+{
+    "message": "Discount code generated successfully.",
+    "code": "99DV5wcVpJ3pesq5EZ"
+}
+```
+</details>
+
+- **Statuscodes**:  
+  - `200 OK`: `Discount code generated successfully`
+
 </details>
 
 ---
