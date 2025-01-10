@@ -241,9 +241,9 @@ Een gebruiker wil een lijst van alle categorieën bekijken en een nieuwe categor
 </details>
 
 - **Statuscodes**:
-  - `201 OK`: User created successfully
-  - `400 OK`: Username, Email, and Password are required inputs.
-  - `409 OK`: Username or Email already exists.
+  - `201 Created`: User created successfully
+  - `400 Bad Request`: Username, Email, and Password are required inputs.
+  - `409 Conflict`: Username or Email already exists.
 
 **Bestellingen van één gebruiker**
 
@@ -283,8 +283,8 @@ Een gebruiker wil een lijst van alle categorieën bekijken en een nieuwe categor
 
 - **Statuscodes**:
   - `200 OK`: Succesvolle respons
-  - `400 NOT FOUND`: User ID is required
-  - `404 NOT FOUND`: No user found with ID ${id}
+  - `400 Bad Request`: User ID is required
+  - `404 Not Found`: No user found with ID ${id}
 
 **Alle bestellingen**
 
@@ -342,8 +342,8 @@ Een gebruiker wil een lijst van alle categorieën bekijken en een nieuwe categor
 
 - **Statuscodes**:
   - `200 OK`: Succesvolle respons
-  - `400 REQUIRED`: Order ID is required
-  - `404 NOT FOUND`: No order found with ID ${id}
+  - `400 Bad Request`: Order ID is required
+  - `404 Not Found`: No order found with ID ${id}
 
 **Users**
 
@@ -363,13 +363,10 @@ Een gebruiker wil een lijst van alle categorieën bekijken en een nieuwe categor
 
 - **Statuscodes**:
   - `200 OK`: Succesvolle respons
-  - `400 REQUIRED`: UserID, Amount, and PaymentDate are required inputs.
-  - `404 NOT FOUND`: No user found with ID ${UserID}
+  - `400 Bad Request`: UserID, Amount, and PaymentDate are required inputs.
+  - `404 Not Found`: No user found with ID ${UserID}
 
 </details>
-
----
-
 
 ---
 
@@ -622,10 +619,10 @@ Een gebruiker wil een lijst van alle categorieën bekijken en een nieuwe categor
 
 - **Statuscodes**:  
   - `200 OK`: Succesvolle respons
-  - `400 REQUIRED`: collectieID and kaartID are required
+  - `400 Bad Request`: collectieID and kaartID are required
   - `404 Not Found`: collectie with ID ${collectieID} not found.
   - `404 Not FOund`: kaart with ID ${kaartID} not found in collectieID ${collectieID}.
-  - `500 ERROR`: Server error
+  - `500 Internal Server Error`: Server error
 
 **Uodate een collectie toe**
 - **Endpoint**: `PUT /microserviceCard/collectie`
@@ -655,8 +652,8 @@ OR
 
 - **Statuscodes**:  
   - `200 OK`: Collectie status toggled
-  - `400 REQUIRED`: CollectieID is required
-  - `404 Not FOUND`: Collectie not found.
+  - `400 Bad Request`: CollectieID is required
+  - `404 Not Found`: Collectie not found.
 
 
 **Collecties**
@@ -707,7 +704,5 @@ OR
   - `200 OK`: `Discount code generated successfully`
 
 </details>
-
----
 
 ---
