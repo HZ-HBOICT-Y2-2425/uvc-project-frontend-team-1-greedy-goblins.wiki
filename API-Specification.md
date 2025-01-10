@@ -7,7 +7,7 @@ Alle endpoints in dit document worden aangeroepen via de volgende gateway-URL:
 Alle responses zijn in JSON-formaat.
 
 ---
-
+# MicroserviceMarket
 <details>
   <summary>MicroserviceMarket</summary>
 
@@ -181,3 +181,19 @@ Een gebruiker wil een lijst van alle categorieën bekijken en een nieuwe categor
 ---
 
 </details>
+
+---
+
+# MicroserviceUser
+<details>
+<summary>MicroserviceUser</summary>
+</details>
+
+---
+
+# MicroserviceCards
+<details>
+<summary>MicroserviceCards</summary>
+</details>
+
+---
