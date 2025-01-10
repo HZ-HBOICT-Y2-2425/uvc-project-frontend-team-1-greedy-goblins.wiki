@@ -185,9 +185,191 @@ Een gebruiker wil een lijst van alle categorieën bekijken en een nieuwe categor
 ---
 
 # MicroserviceUser
+
 <details>
 <summary>MicroserviceUser</summary>
+
+**All Users**
+
+- **Endpoint**: `GET /microserviceUser/users`
+  - Volledige URI: `GET http://localhost:3010/microserviceUser/users`
+- **Method**: GET
+- **Omschrijving**: Haal een lijst op van alle 'users' in de database.
+<details>
+  <summary>JSON Respons</summary>
+
+```json
+[
+    {
+        "UserID": 1,
+        "Username": "John Doe",
+        "Email": "JohnDoe@gmail.com",
+        "Password": "password"
+    }
+]
+```
+
 </details>
+
+- **Statuscodes**:
+  - `200 OK`: Succesvolle respons
+
+
+**Add User**
+
+- **Endpoint**: `POST /microserviceUser/users`
+  - Volledige URI: `POST http://localhost:3010/microserviceUser/users`
+- **Method**: GET
+- **Omschrijving**: Haal een lijst op van alle collecties in de database.
+- **Parameters**: Username (string), Email (string) & Password (string)
+  - Voorbeeld URI: `http://localhost:3010/microserviceUser/users?Username=Brandon&Email=brandondebaat@gmail.com&Password=Wachtwoord123`
+<details>
+  <summary>JSON Respons</summary>
+
+```json
+{
+    "message": "User created successfully",
+    "user": {
+        "UserID": 2,
+        "Username": "Brandon",
+        "Email": "brandondebaat@gmail.com",
+        "Password": "Wachtwoord123"
+    }
+}
+```
+
+</details>
+
+- **Statuscodes**:
+  - `201 OK`: User created successfully
+  - `400 OK`: Username, Email, and Password are required inputs.
+  - `409 OK`: Username or Email already exists.
+
+**Bestellingen van één gebruiker**
+
+- **Endpoint**: `GET /microserviceUser/users/:id/orders`
+  - Volledige URI: `GET http://localhost:3010/microserviceUser/users/:id/orders`
+- **Method**: GET
+- **Omschrijving**: Haal een lijst op van alle collecties in de database.
+<details>
+  <summary>JSON Respons</summary>
+
+```json
+{
+    "UserID": 1,
+    "Username": "John Doe",
+    "Email": "JohnDoe@gmail.com",
+    "Password": "password",
+    "Orders": [
+        {
+            "OrderID": 101,
+            "DiscountCodeID": 5,
+            "UserID": 1,
+            "Amount": 99.99,
+            "PaymentDate": "2024-11-30"
+        },
+        {
+            "OrderID": 134,
+            "DiscountCodeID": 10,
+            "UserID": 1,
+            "Amount": 29.95,
+            "PaymentDate": "2024-12-01"
+        }
+    ]
+}
+```
+
+</details>
+
+- **Statuscodes**:
+  - `200 OK`: Succesvolle respons
+  - `400 NOT FOUND`: User ID is required
+  - `404 NOT FOUND`: No user found with ID ${id}
+
+**Alle bestellingen**
+
+- **Endpoint**: `GET /microserviceUser/orders`
+  - Volledige URI: `GET http://localhost:3010/microserviceUser/orders`
+- **Method**: GET
+- **Omschrijving**: Haal een lijst op van alle bestellingen in de database.
+<details>
+  <summary>JSON Respons</summary>
+
+```json
+[
+    {
+        "OrderID": 101,
+        "DiscountCodeID": 5,
+        "UserID": 1,
+        "Amount": 99.99,
+        "PaymentDate": "2024-11-30"
+    },
+    {
+        "OrderID": 134,
+        "DiscountCodeID": 10,
+        "UserID": 1,
+        "Amount": 29.95,
+        "PaymentDate": "2024-12-01"
+    }
+]
+```
+
+</details>
+
+- **Statuscodes**:
+  - `200 OK`: Succesvolle respons (JSON)
+
+**Eén order**
+
+- **Endpoint**: `GET /microserviceUser/orders/:id`
+  - Volledige URI: `GET http://localhost:3010/microserviceUser/orders/:id`
+- **Method**: GET
+- **Omschrijving**: Haal een lijst op van één specefieke order (id) in de database.
+<details>
+  <summary>JSON Respons</summary>
+
+```json
+{
+    "OrderID": 101,
+    "DiscountCodeID": 5,
+    "UserID": 1,
+    "Amount": 99.99,
+    "PaymentDate": "2024-11-30"
+}
+```
+
+</details>
+
+- **Statuscodes**:
+  - `200 OK`: Succesvolle respons
+  - `400 REQUIRED`: Order ID is required
+  - `404 NOT FOUND`: No order found with ID ${id}
+
+**Users**
+
+- **Endpoint**: `POST /microserviceUser/orders`
+  - Volledige URI: `POST http://localhost:3010/microserviceUser/orders`
+- **Method**: POST
+- **Omschrijving**: Haal een lijst op van alle collecties in de database.
+- **Parameters**: DiscountCodeID (int), UserID (int), Amount (int) & PaymentDate (date)
+<details>
+  <summary>JSON Respons</summary>
+
+```json
+
+```
+
+</details>
+
+- **Statuscodes**:
+  - `200 OK`: Succesvolle respons
+  - `400 REQUIRED`: UserID, Amount, and PaymentDate are required inputs.
+  - `404 NOT FOUND`: No user found with ID ${UserID}
+
+</details>
+
+---
+
 
 ---
 
