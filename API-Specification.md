@@ -196,74 +196,309 @@ Een gebruiker wil een lijst van alle categorieën bekijken en een nieuwe categor
 <summary>MicroserviceCard</summary>
 
 **Collecties**
-- **Endpoint**: `GET /microserviceCard/categories`
-  - Volledige URI: `GET http://localhost:3010/microserviceCard/categories`
+- **Endpoint**: `GET /microserviceCard/collecties`
+  - Volledige URI: `GET http://localhost:3010/microserviceCard/collecties`
 - **Method**: GET
-- **Omschrijving**: Haal een lijst op van alle categorieën in de database.
+- **Omschrijving**: Haal een lijst op van alle collecties in de database.
 <details>
   <summary>JSON Respons</summary>
 
 ```json
+[
+    {
+        "collectieID": 1,
+        "Name": "Groente",
+        "UncollectedKaart": "/kaarten/uncollected/Groente_uncollected.png",
+        "kwartet": true,
+        "kaarten": [
+            {
+                "kaartID": 1,
+                "Name": "Wortels",
+                "img": "/kaarten/groente/Groente_wortels.png",
+                "collected": true
+            },
+            {
+                "kaartID": 2,
+                "Name": "Aardappels",
+                "img": "/kaarten/groente/Groente_aardappels.png",
+                "collected": false
+            },
+            {
+                "kaartID": 3,
+                "Name": "Radijs",
+                "img": "/kaarten/groente/Groente_radijs.png",
+                "collected": false
+            },
+            {
+                "kaartID": 4,
+                "Name": "Rode biet",
+                "img": "/kaarten/groente/Groente_rode_biet.png",
+                "collected": true
+            }
+        ]
+    },
+    {
+        "collectieID": 2,
+        "Name": "Zuivel",
+        "UncollectedKaart": "/kaarten/uncollected/Zuivel_uncollected.png",
+        "kwartet": true,
+        "kaarten": [
+            {
+                "kaartID": 5,
+                "Name": "Verse melk",
+                "img": "/kaarten/zuivel/Zuivel_verse_melk.png",
+                "collected": false
+            },
+            {
+                "kaartID": 6,
+                "Name": "Kaas",
+                "img": "/kaarten/zuivel/Zuivel_kaas.png",
+                "collected": true
+            },
+            {
+                "kaartID": 7,
+                "Name": "Yogurt",
+                "img": "/kaarten/zuivel/Zuivel_yogurt.png",
+                "collected": false
+            },
+            {
+                "kaartID": 8,
+                "Name": "Boter",
+                "img": "/kaarten/zuivel/Zuivel_boter.png",
+                "collected": true
+            }
+        ]
+    },
+    {
+        "collectieID": 3,
+        "Name": "Fruit",
+        "UncollectedKaart": "/kaarten/uncollected/Fruit_uncollected.png",
+        "kwartet": true,
+        "kaarten": [
+            {
+                "kaartID": 9,
+                "Name": "Aardbeien",
+                "img": "/kaarten/fruit/Fruit_aardbeien.png",
+                "collected": true
+            },
+            {
+                "kaartID": 10,
+                "Name": "Appels",
+                "img": "/kaarten/fruit/Fruit_appels.png",
+                "collected": true
+            },
+            {
+                "kaartID": 11,
+                "Name": "Peren",
+                "img": "/kaarten/fruit/Fruit_peren.png",
+                "collected": false
+            },
+            {
+                "kaartID": 12,
+                "Name": "Perziken",
+                "img": "/kaarten/fruit/Fruit_perziken.png",
+                "collected": false
+            }
+        ]
+    },
+    {
+        "collectieID": 4,
+        "Name": "Vlees",
+        "UncollectedKaart": "/kaarten/uncollected/Vlees_uncollected.png",
+        "kwartet": true,
+        "kaarten": [
+            {
+                "kaartID": 13,
+                "Name": "Kip",
+                "img": "/kaarten/vlees/Vlees_kip.png",
+                "collected": true
+            },
+            {
+                "kaartID": 14,
+                "Name": "Koe",
+                "img": "/kaarten/vlees/Vlees_koe.png",
+                "collected": true
+            },
+            {
+                "kaartID": 15,
+                "Name": "Varken",
+                "img": "/kaarten/vlees/Vlees_varken.png",
+                "collected": false
+            },
+            {
+                "kaartID": 16,
+                "Name": "Schaap",
+                "img": "/kaarten/vlees/Vlees_schaap.png",
+                "collected": false
+            }
+        ]
+    },
+    {
+        "collectieID": 5,
+        "Name": "Vis",
+        "UncollectedKaart": "/kaarten/uncollected/Vis_uncollected.png",
+        "kwartet": true,
+        "kaarten": [
+            {
+                "kaartID": 17,
+                "Name": "Zalm",
+                "img": "/kaarten/vis/Vis_zalm.png",
+                "collected": true
+            },
+            {
+                "kaartID": 18,
+                "Name": "Haring",
+                "img": "/kaarten/vis/Vis_haring.png",
+                "collected": true
+            },
+            {
+                "kaartID": 19,
+                "Name": "Kabeljauw",
+                "img": "/kaarten/vis/Vis_kabeljauw.png",
+                "collected": false
+            },
+            {
+                "kaartID": 20,
+                "Name": "Tonijn",
+                "img": "/kaarten/vis/Vis_tonijn.png",
+                "collected": false
+            }
+        ]
+    }
+]
 ```
 </details>
 
 - **Statuscodes**:  
   - `200 OK`: Succesvolle respons
 
-**Collecties**
-- **Endpoint**: `GET /microserviceCard/categories`
-  - Volledige URI: `GET http://localhost:3010/microserviceCard/categories`
+**Eén collectie**
+- **Endpoint**: `GET /microserviceCard/collecties/:id`
+  - Volledige URI: `GET http://localhost:3010/microserviceCard/collecties/:id`
 - **Method**: GET
-- **Omschrijving**: Haal een lijst op van alle categorieën in de database.
+- **Omschrijving**: Haal een lijst op van één collectie in de database.
 <details>
   <summary>JSON Respons</summary>
 
 ```json
+{
+    "collectieID": 1,
+    "Name": "Groente",
+    "UncollectedKaart": "/kaarten/uncollected/Groente_uncollected.png",
+    "kwartet": true,
+    "kaarten": [
+        {
+            "kaartID": 1,
+            "Name": "Wortels",
+            "img": "/kaarten/groente/Groente_wortels.png",
+            "collected": true
+        },
+        {
+            "kaartID": 2,
+            "Name": "Aardappels",
+            "img": "/kaarten/groente/Groente_aardappels.png",
+            "collected": false
+        },
+        {
+            "kaartID": 3,
+            "Name": "Radijs",
+            "img": "/kaarten/groente/Groente_radijs.png",
+            "collected": false
+        },
+        {
+            "kaartID": 4,
+            "Name": "Rode biet",
+            "img": "/kaarten/groente/Groente_rode_biet.png",
+            "collected": true
+        }
+    ]
+}
 ```
 </details>
 
 - **Statuscodes**:  
   - `200 OK`: Succesvolle respons
 
-**Collecties**
-- **Endpoint**: `GET /microserviceCard/categories`
-  - Volledige URI: `GET http://localhost:3010/microserviceCard/categories`
+**Eén kaart**
+- **Endpoint**: `GET /microserviceCard/kaart`
+  - Volledige URI: `GET http://localhost:3010/microserviceCard/kaart`
 - **Method**: GET
-- **Omschrijving**: Haal een lijst op van alle categorieën in de database.
+- **Omschrijving**: Krijg de informatie van 1 kaart binnen één collectie.
+- **Parameters**: collectieID (int) & kaartID (int)
 <details>
   <summary>JSON Respons</summary>
 
 ```json
+{
+    "kaartID": 1,
+    "Name": "Wortels",
+    "img": "/kaarten/groente/Groente_wortels.png",
+    "collected": true
+}
 ```
 </details>
 
 - **Statuscodes**:  
   - `200 OK`: Succesvolle respons
+  - `400 REQUIRED`: collectieID and kaartID are required
+  - `404 Not Found`: collectie with ID ${collectieID} not found.
+  - `404 Not FOund`: kaart with ID ${kaartID} not found in collectieID ${collectieID}.
+  - `500 ERROR`: Server error
 
-**Collecties**
-- **Endpoint**: `GET /microserviceCard/categories`
-  - Volledige URI: `GET http://localhost:3010/microserviceCard/categories`
-- **Method**: GET
-- **Omschrijving**: Haal een lijst op van alle categorieën in de database.
+**Uodate een collectie toe**
+- **Endpoint**: `PUT /microserviceCard/collectie`
+  - Volledige URI: `PUT http://localhost:3010/microserviceCard/collectie`
+- **Method**: PUT
+- **Omschrijving**: Update de collectie (kwartet) status van een collectie.
+- **Parameters**: id (int)
 <details>
   <summary>JSON Respons</summary>
 
 ```json
+{
+    "message": "Collectie status toggled",
+    "collectieID": 2,
+    "kwartet": false
+}
+
+OR
+
+{
+    "message": "Collectie status toggled",
+    "collectieID": 2,
+    "kwartet": true
+}
 ```
 </details>
 
 - **Statuscodes**:  
-  - `200 OK`: Succesvolle respons
+  - `200 OK`: Collectie status toggled
+  - `400 REQUIRED`: CollectieID is required
+  - `404 Not FOUND`: Collectie not found.
+
 
 **Collecties**
-- **Endpoint**: `GET /microserviceCard/categories`
-  - Volledige URI: `GET http://localhost:3010/microserviceCard/categories`
-- **Method**: GET
-- **Omschrijving**: Haal een lijst op van alle categorieën in de database.
+- **Endpoint**: `PUT /microserviceCard/kaart`
+  - Volledige URI: `PUT http://localhost:3010/microserviceCard/kaart`
+- **Method**: PUT
+- **Omschrijving**: Update de status van een kaart zodra je deze 'gecollect' hebt.
 <details>
   <summary>JSON Respons</summary>
 
 ```json
+{
+    "message": "Collected status toggled",
+    "_kaartID": 1,
+    "collected": false
+}
+
+OR
+
+{
+    "message": "Collected status toggled",
+    "_kaartID": 1,
+    "collected": true
+}
 ```
 </details>
 
@@ -290,5 +525,7 @@ Een gebruiker wil een lijst van alle categorieën bekijken en een nieuwe categor
   - `200 OK`: `Discount code generated successfully`
 
 </details>
+
+---
 
 ---
