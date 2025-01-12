@@ -374,7 +374,7 @@ Een gebruiker wil een lijst van alle categorieën bekijken en een nieuwe categor
 <details>
 <summary>MicroserviceCard</summary>
 
-**Collecties**
+**Collecties ophalen**
 - **Endpoint**: `GET /microserviceCard/collecties`
   - Volledige URI: `GET http://localhost:3010/microserviceCard/collecties`
 - **Method**: GET
@@ -551,7 +551,7 @@ Een gebruiker wil een lijst van alle categorieën bekijken en een nieuwe categor
 - **Statuscodes**:  
   - `200 OK`: Succesvolle respons
 
-**Eén collectie**
+**Eén collectie ophalen**
 - **Endpoint**: `GET /microserviceCard/collecties/:id`
   - Volledige URI: `GET http://localhost:3010/microserviceCard/collecties/:id`
 - **Method**: GET
@@ -597,8 +597,9 @@ Een gebruiker wil een lijst van alle categorieën bekijken en een nieuwe categor
 
 - **Statuscodes**:  
   - `200 OK`: Succesvolle respons
+  - `404 Not Found`: Collectie not found
 
-**Eén kaart**
+**Eén kaart ophalen**
 - **Endpoint**: `GET /microserviceCard/kaart`
   - Volledige URI: `GET http://localhost:3010/microserviceCard/kaart`
 - **Method**: GET
@@ -624,7 +625,7 @@ Een gebruiker wil een lijst van alle categorieën bekijken en een nieuwe categor
   - `404 Not FOund`: kaart with ID ${kaartID} not found in collectieID ${collectieID}.
   - `500 Internal Server Error`: Server error
 
-**Uodate een collectie toe**
+**Update een collectie**
 - **Endpoint**: `PUT /microserviceCard/collectie`
   - Volledige URI: `PUT http://localhost:3010/microserviceCard/collectie`
 - **Method**: PUT
@@ -656,7 +657,7 @@ OR
   - `404 Not Found`: Collectie not found.
 
 
-**Collecties**
+**Update een kaart**
 - **Endpoint**: `PUT /microserviceCard/kaart`
   - Volledige URI: `PUT http://localhost:3010/microserviceCard/kaart`
 - **Method**: PUT
@@ -682,9 +683,12 @@ OR
 </details>
 
 - **Statuscodes**:  
-  - `200 OK`: Succesvolle respons
+  - `200 OK`: Collected status toggled
+  - `400 Bad Request`: CollectieID and kaartID are required
+  - `404 Not Found`: Collectie not found
+  - `404 Not Found`: Kaart not found
 
-**Collecties**
+**Discount code genereren**
 - **Endpoint**: `POST/microserviceCard/getCode`
   - Volledige URI: `POST http://localhost:3010/microserviceCard/getCode`
 - **Method**: POST
