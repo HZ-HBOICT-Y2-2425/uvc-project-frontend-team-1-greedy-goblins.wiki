@@ -28,9 +28,9 @@ Een checklist voor het einde van het project, de presentatie.
 
 # Implementation
 - [X] Minimal viable product containing a frontend and a backend.
-- [ ] Worked on at least 2 microservices per sprint.
+- [X] Worked on at least 2 microservices per sprint.
 - [X] Three releases
 
 # Testing
-- [ ] Description of your usability test (preparation and execution)
-- [ ] Test results and interpretation/conclusion
+- [X] Description of your usability test (preparation and execution)
+- [X] Test results and interpretation/conclusion
