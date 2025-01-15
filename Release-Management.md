@@ -68,7 +68,12 @@ In de pipeline zitten ook tests ingebouwd. Hierdoor kunnen we tests aan ons proj
 
 ## 2.5 A release has been rolled-back to an earlier stable version. (***)
 
-Op dit moment (29-11-2024) hebben we nog geen release gedaan.
+Op het moment dat je een pull-request moet roll-backen (terugzetten naar een vorige versie) dan kan je op "revert" klikken, een nieuwe pull-request zal dan geopend worden waarin de wijzigingen van de 'orginele' pull-request ongedaan zullen worden gemaakt.
+
+![image](https://github.com/user-attachments/assets/51cf5509-84b6-4932-8c88-2308b33ed14e)
+
+De roll-back die wij hebben toegepast is [hier](https://github.com/HZ-HBOICT-Y2-2425/uvc-project-frontend-team-1-greedy-goblins/pull/120) te vinden.
+
 
 Mocht het nodig zijn dan hebben we een “hotfix” branch bedacht in ons branching model voor deze scenario.
 
