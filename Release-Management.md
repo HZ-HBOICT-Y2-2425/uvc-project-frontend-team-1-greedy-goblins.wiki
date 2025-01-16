@@ -92,4 +92,8 @@ Aan het eind van elke sprint willen we één dag inplannen om de documentatie te
 Voor de oplevering van het sprint report willen we ook testen gaan uitvoeren, dit gaan we doen op vrijdag of maandag, met minimaal 3 test personen. Bij de 1e sprint is er nog niet veel functionaliteit
 
 ## 3.1 A (release schedule) planning is made for the long run, co-ordinated with the end user and developers.
---
+In totaal zijn er drie release datum's, deze zijn bij de start van het project bepaald. Dit is steeds aan het einde van een "sprint".
+Een sprint is bij ons twee weken (een totaal van 10 werkdagen), indien nodig kan je door dit systeem weer een nieuwe sprint toevoegen als dit nodig is.
+1. ...
+2. ...
+3. 10 Januari
