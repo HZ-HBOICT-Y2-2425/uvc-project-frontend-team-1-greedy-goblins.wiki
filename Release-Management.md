@@ -69,6 +69,8 @@ Al deze user stories hebben we genoteerd in een excel sheet, een snapshot uit de
 
 In de pipeline zitten ook tests ingebouwd. Hierdoor kunnen we tests aan ons project toevoegen en deze worden dan automatisch getest zodra er een commit wordt gedaan op GitHub. Mocht het test resultaat negatief zijn dan krijg je een notificatie en kan de code niet gemerged worden, zodra de code is aangepast en de test slaagt dan kan pas de code gemerged worden.
 
+![image](https://github.com/user-attachments/assets/6aa36bb4-14f8-4f47-858f-867ba68b3523)
+
 ## 2.5 A release has been rolled-back to an earlier stable version. (***)
 
 Op het moment dat je een pull-request moet roll-backen (terugzetten naar een vorige versie) dan kan je op "revert" klikken, een nieuwe pull-request zal dan geopend worden waarin de wijzigingen van de 'orginele' pull-request ongedaan zullen worden gemaakt.
