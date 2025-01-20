@@ -51,7 +51,8 @@ Aan het eind van elke sprint leveren we onze coden op. Dit doen we door alle cod
 
 ## 2.2 An overview exist of all released user stories (and in which release).
 
-Dit wordt wederom bij gehouden met github actions. We kunnen alle user stories omzetten naar issues en die vervolgens linken aan een pull request.
+Dit wordt wederom bij gehouden met github projects
+. We kunnen alle user stories omzetten naar issues en die vervolgens linken aan een pull request.
 Vervolgens zodra deze pull request is uitgevoerd wordt de issue op Done gezet. Op die manier kunnen we bijhouden welke user stories gereleased zijn en welke niet. 
 ![image](https://github.com/user-attachments/assets/64cd69ab-4b69-4403-828b-4ae16e4e97ff) 
 
