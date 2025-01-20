@@ -106,6 +106,6 @@ Terwijl deze opdrachten werden uitgevoerd observeerde dan een teamlid het gedrag
 ## 3.1 A (release schedule) planning is made for the long run, co-ordinated with the end user and developers.
 In totaal zijn er drie release datum's, deze zijn bij de start van het project bepaald. Dit is steeds aan het einde van een "sprint".
 Een sprint is bij ons twee weken (een totaal van 10 werkdagen), indien nodig kan je door dit systeem weer een nieuwe sprint toevoegen als dit nodig is.
-1. ...
-2. ...
+1. 29 November
+2. 13 December
 3. 10 Januari
