@@ -11,6 +11,8 @@ Link naar de [notion](https://mmic.notion.site/Lesson-5-Testing-Metrics-30c90c81
 - [ ] 3.1+
 
 ## 1.1 Unit tests are executed locally inside the IDE.
+
+De volgende tests worden uitgevoerd om te bekijken of de code nog goed werkt. Voor de testen in de backend uit te voeren kan je gewoon npm run test gebruiken, maar om tests uit te voeren in de Frontend moet je  node --experimental-vm-modules node_modules/jest/bin/jest.js gebruiken. Dit komt omdat de modules van test niet werken met import en export en wij doen dat wel. 
 <details>
 <summary>calculateCo2Emissions.test (Frontend)</summary>
 
@@ -45,52 +47,189 @@ describe("calculateCo2Emissions", () => {
 </details> 
 <details>
 <summary>calculateORSRoute.test (Frontend)</summary>
+
 ```
+import { calculateORSRoute } from "../src/lib/calculators/distanceCalculator.mjs";  // adjust if the path is different
+import { jest } from '@jest/globals';
+
+// Mock the fetch function before testing
+global.fetch = jest.fn();
+
+describe("calculateORSRoute", () => {
+  it("should correctly calculate distance and travel time from ORS API", async () => {
+    // Mock a successful API response
+    fetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        routes: [
+          {
+            summary: {
+              distance: 20000,  // meters (20 km)
+              duration: 1800,   // seconds (30 min)
+            },
+          },
+        ],
+      }),
+    });
+
+    const result = await calculateORSRoute(52.5, 13.4, 48.8, 2.3, "driving-car");
+
+    expect(fetch).toHaveBeenCalledWith(
+      "https://api.openrouteservice.org/v2/directions/driving-car",
+      expect.objectContaining({
+        method: "POST",
+        headers: expect.any(Object),
+        body: expect.any(String),
+      })
+    );
+    expect(result).toEqual({ distanceKm: 20.0, travelTimeMinutes: 30 });
+  });
+
+  it("should throw an error for non-200 responses", async () => {
+    fetch.mockResolvedValueOnce({
+      ok: false,
+    });
+
+    await expect(calculateORSRoute(52.5, 13.4, 48.8, 2.3, "driving-car"))
+      .rejects
+      .toThrow("Fout bij het ophalen van routegegevens via OpenRouteService");
+  });
+});
 ```
 </details> 
 <details>
 <summary>productEmissionCalculator.test (Frontend)</summary>
+
 ```
+import { productEmissionCalculator } from "../src/lib/calculators/productEmissionCalculator.mjs"; // adjust if the path is different
+import { writable } from "svelte/store";
+import { jest } from '@jest/globals';
+
+// Mocking Svelte store
+jest.mock("$lib/stores/productsEmissionStore.js", () => ({
+  productEmissionStore: writable({
+    productEmissionStore: [
+      { productID: 1, productEmission: 1.5 },  // 1st product emission factor
+      { productID: 2, productEmission: 2.0 },  // 2nd product emission factor
+    ],
+  }),
+}));
+
+describe("productEmissionCalculator", () => {
+  it("should calculate total emissions correctly based on order data", () => {
+    const productsOrdered = [
+      { id: 1, amountProduct: 3 }, // 3 * 1.5 = 4.5 kg
+      { id: 2, amountProduct: 2 }, // 2 * 2.0 = 4.0 kg
+    ];
+
+    const totalEmissions = productEmissionCalculator(productsOrdered);
+    expect(totalEmissions).toBe(28.9);
+  });
+
+  it("should return 0 emissions for an empty product list", () => {
+    const totalEmissions = productEmissionCalculator([]);
+    expect(totalEmissions).toBe(0);
+  });
+
+  it("should return 0 emissions if the product does not exist in the store", () => {
+    const productsOrdered = [
+      { id: 100, amountProduct: 5 },  // Product with no matching emission data
+    ];
+
+    const totalEmissions = productEmissionCalculator(productsOrdered);
+    expect(totalEmissions).toBe(0);
+  });
+});
 ```
 </details> 
 <details>
 <summary>categoryController.test (Backend)</summary>
+
 ```
+// test/categoryController.test.js
+const request = require("supertest");
+const express = require("express");
+const app = express();
+app.use(express.json());
+
+// Import the mock version of the controller
+const {
+  createCategory,
+  getCategories,
+  getCategory,
+  deleteCategory,
+  updateCategory,
+} = require("./categoryController"); // This points to the new test version in the test folder
+
+// Set up routes to use the mock controller
+app.post("/categories", createCategory);
+app.get("/categories", getCategories);
+app.get("/categories/:id", getCategory);
+app.delete("/categories/:id", deleteCategory);
+app.put("/categories/:id", updateCategory);
+
+// Tests
+describe("Category Controller", () => {
+  it("should create a category", async () => {
+    const response = await request(app)
+      .post("/categories")
+      .send({ name: "New Category" });
+
+    expect(response.status).toBe(201);
+    expect(response.body).toHaveProperty("id");
+    expect(response.body.name).toBe("New Category");
+  });
+
+  it("should fetch all categories", async () => {
+    const response = await request(app).get("/categories");
+
+    expect(response.status).toBe(200);
+    expect(response.body).toHaveLength(1);
+    expect(response.body[0]).toHaveProperty("id");
+    expect(response.body[0]).toHaveProperty("name");
+  });
+
+  it("should fetch a single category by ID", async () => {
+    const response = await request(app).get("/categories/1");
+
+    expect(response.status).toBe(200);
+    expect(response.body).toHaveProperty("id", "1");
+    expect(response.body.name).toBe("Category 1");
+  });
+
+  it("should delete a category by ID", async () => {
+    const response = await request(app).delete("/categories/1");
+
+    expect(response.status).toBe(200);
+    expect(response.body).toHaveProperty("message", "Category 1 deleted");
+  });
+
+  it("should update a category by ID", async () => {
+    const response = await request(app)
+      .put("/categories/1")
+      .send({ name: "Updated Category" });
+
+    expect(response.status).toBe(200);
+    expect(response.body).toHaveProperty("id", "1");
+    expect(response.body.name).toBe("Updated Category");
+  });
+});
 ```
 </details> 
 
-Op het moment dat je in de console ‘npm run test’ typt, worden alle .test files getest, op dit moment is dat maar één file die kijkt of 1 + 2 gelijk is aan 3, maar dit zal in de loop van het project uitgebreid worden. 
+Als je de tests heb uitgevoerd met de bijbehorende commands krijg je het volgende terug 
 
-Dit werkt doordat in de package.json file door npm jest wordt geinstalleerd en gebonden aan deze functie. Jest is een framework dat javascript bestanden test, in onze applicatie hebben we bijvoorbeeld een bestand genaamd sum.js waar een simpele additie functie in staat:
-
-![image10](https://github.com/user-attachments/assets/23a539f2-460c-4fdf-ad4a-cbfed2c2c9e5)
-
-In een file genaamd sum.test.js wordt voor deze functie getest:
-
-![image11](https://github.com/user-attachments/assets/dfd88f8f-c35f-4e48-b937-4a4431dc1b44)
-
-en op het moment dat dit getest wordt met npm run test, krijgen we dit:
-
-![image12](https://github.com/user-attachments/assets/1f290c3d-6daa-49cc-bbfd-8750c614496a)
-
-wat aangeeft dat alle tests geslaagd zijn.
+![image](https://github.com/user-attachments/assets/e0cea1d6-b344-4d2c-a216-7b46d436d230)
 
 ## 2.1 unit tests are automatically executed inside the development pipeline.
 
 Op het moment dat er iets naar git gepushed wordt, moet dat eerst door de pipeline, waar de applicatie gebouwd wordt. In het .yaml bestand waar de pipeline in staat hebben we een command toegevoegd die automatisch bij elke push de tests uitvoert. (voor meer uitleg hierover zie [CI/CD Pipeline](https://github.com/HZ-HBOICT-Y2-2425/uvc-project-frontend-team-1-greedy-goblins/wiki/CI-CD-Pipeline)):
 
-![image](https://github.com/user-attachments/assets/baae74b7-0f75-45b2-bcfb-83fd2769b9c4)
+![image](https://github.com/user-attachments/assets/5f583e33-de82-461f-91d4-a73afabaa17b)
 
 En op het moment dat er iets naar github gepushed wordt onder het kopje actions in de stap build-and-test een test gerund:
 
-![image](https://github.com/user-attachments/assets/11192965-dfef-4fb3-ab06-f09a8a0426c8)
-
-Op het moment dat er iets fout gaat met deze tests krijgen we deze melding terug:
-
-![image](https://github.com/user-attachments/assets/08bc79de-eee0-4e06-8a9f-407e8d1478fd)
-![image](https://github.com/user-attachments/assets/d6044505-f5df-4a48-9c1b-aabdc7f0284b)
-
-Dit zorgt er ook voor dat je deze versie van een branch niet naar de main, en in ons geval ook development, branch kan pushen.
+![image](https://github.com/user-attachments/assets/8ed2f3ab-7037-4f56-9014-9725d5d1299d)
 
 ## 2.2 a linter is added to the pipeline and adjusted in accordance to the teams coding standards.
 
