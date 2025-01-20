@@ -110,7 +110,11 @@ Daarnaast maken we gebruik van een bot in onze Discord server, een snippet van w
 
 ![image6](https://github.com/user-attachments/assets/bfddac8d-1481-44c1-b8f1-b147596be1d6)
 
-De pipeline installeert ook alle benodigde dependencies, en probeert alle code te builden. hierna voert hij tests uit om te garanderen dat de code werkt. 
+De pipeline installeert ook alle benodigde dependencies, en probeert alle code te builden. hierna voert hij tests uit om te garanderen dat de code werkt.
+Er kan enkel een pul request gesloten worden zodra er geen error's zijn in de pipeline.
+Mocht er wel een error zijn dan zie je het volgende:
+![image](https://github.com/user-attachments/assets/822bf4da-f686-4716-9749-ed0a292479bf)
+ 
 
 ## 2.3 the operation of the pipeline is made clear by means of a UML sequence diagram.
 
