@@ -8,31 +8,33 @@ Link naar de [notion](https://mmic.notion.site/Lesson-6-Managing-branches-d2d49f
 - [X] 2.2
 - [X] 2.3
 - [X] 2.4
-- [ ] 3.1+
+- [X] 3.1+
 
 ## 1.1 Pull-request are used to add new software to the main repository.
 ![image2](https://github.com/user-attachments/assets/dd382db6-55ac-4c6f-8c7c-e970b057b702)
 
-Onze main repository maakt gebruik van de rulesets: Require a pull request before merging en Block force pushes.  Wij kunnen dan ook niks mergen of pushen naar de main zonder de merge-requests. 
+De main repository maakt gebruik van de rulesets: Require a pull request before merging en Block force pushes.  
+Het is daarom noodzakelijk dat iedereen de een merge-request goedkeurt voordat er gemerged kan worden.
 
 ## 2.1 A branching model exists that supports collaboration between team members.
 
-Onze branching model maakt gebruik van Pull-request dat door minimaal 1 team member gecontrolleerd moet worden. Ook kunnen er meerdere features branches worden aangemaakt en in de development branch samen gemerged worden.
+De branching model waar we gebruik van maken (Hieronder uitgebeel) is een model waar meerdere features branches kunnen worden aangemaakt en in de development branch samen gemerged kunnen worden.
+De development branch maakt gebruik van dezelfde ruleset als de main repository, waardoor de merge request altijd door een andere teamlid nagekeken moet worden.
 
 ![image](https://github.com/user-attachments/assets/23bf476a-73a5-4f1c-8f99-2bbd23b8594f)
 
 
 ## 2.2 The branching model supports multiple feature development.
 
-Zoals beschreven in 2.1 support onze branching model gebruik van meerdere feature branches uitgetakt van de development branch. Deze kunnen hier ook weer gemakkelijk in gemerged worden door middel van een pull request.
+Zoals beschreven in 2.1 support onze branching model gebruik van meerdere feature branches uitgetakt van de development branch. Deze kunnen hier ook weer gemakkelijk in gemerged worden door middel van een pull request, deze moet nog wel altijd worden nagekeken door een teamlid.
 
 ## 2.3 The branching model supports multiple releases. 
 
-Wij zijn van plan bij elke release van development naar een aparte realease branch te commiten/mergen. Zo houden wij een aparte release branch bij en kunnen we altijd rollbacken naar een vorige versie mocht het nodig zijn. 
+Elk release wordt gepushed van de Development-branch naar de Release-Branch. Alle release versies staan op de release branch.
 
 ## 2.4 The branching model supports a hotfix scenario (on released software).
 
-Mocht er een hotfix nodig zijn ondersteund de branching model  een hotfix-branch die naar de main/release-branch gemerged kan worden via een pull-request.
+Mocht er een hotfix nodig zijn ondersteund de branching model een hotfix-branch die naar de main/release-branch gemerged kan worden via een pull-request.
 
 ## 3.1 Other branching models / workflows are useful as well but did not fit the teams way of working (elaborate on the differences).
 
