@@ -59,12 +59,10 @@ Vervolgens zodra deze pull request is uitgevoerd wordt de issue op Done gezet. O
 ## 2.3 The backlog contains all the items for a available development days per sprint * n sprints * m developers. (**)
 
 In totaal zullen we 3 sprints hebben waarin we 5 werkdagen hebben met 6 developers. Dit geeft ons: 3 * 5 * 6 —> 15 * 6 = 90 User Stories.
-
-Al deze user stories hebben we genoteerd in een excel sheet, een snapshot uit deze sheet is hieronder te zien.
+Deze worden opgeslagen in github projects
 
 ![image](https://github.com/user-attachments/assets/dc0bc92c-e20d-4034-b734-ee125d335a0c)
 
-![image](https://github.com/user-attachments/assets/4938ab4f-0c71-4800-ab4c-d26d3541b57e)
 
 ## 2.4 The new software is tested locally (system test)
 
