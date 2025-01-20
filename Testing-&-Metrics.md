@@ -7,7 +7,7 @@ Link naar de [notion](https://mmic.notion.site/Lesson-5-Testing-Metrics-30c90c81
 - [X] 1.1
 - [X] 2.1
 - [X] 2.2
-- [ ] 2.3
+- [X] 2.3
 - [ ] 3.1+
 
 ## 1.1 Unit tests are executed locally inside the IDE.
@@ -72,7 +72,13 @@ Dit betekent dat op het moment dat er iets fout is met je code, je hem niet kan 
 
 ## 2.3 an advanced static code analysis tool is run by the CI pipeline reporting code metrics such as: code smells and cyclomatic complexity, code coverage.
 
----
+De code smells en cyclomatic complexity worden berekent en aangegeven in onze linter wanneer je npm run lint runt en de code coverage wordt berekent en getoond in onze unit tests wanneer je npm run test runt.
+
+De code smells zijn alle parameters die worden aangegeven met eslint en de svelte plugin daarvoor, een voorbeeld hiervan is console.log die niet nodig zijn voor de code en functies die niet gebruikt worden. Omdat we de code wel willen releasen voor elke sprint zijn deze code smells op warnings gezet, maar voor de CIN opdracht zullen we de ergste op errors zetten en deze oplossen.
+
+De Cyclomatic complexity (het aantal verschillende paden dat een functie kan nemen, alle if statements en or/and statements) wordt berekent met een plugin genaamd "eslint-plugin-visual-complexity", deze staat nu op een maximum van 6, dat betekent dat op het moment dat een functie meer dan 6 mogelijke paden heeft je een error krijgt. Als een functie echt een grotere complexiteit nodig heeft kunnen we deze functie buiten de linter sluiten, maar zorg wel dat alles in de functie volgens de linter klopt.
+
+De code coverage wordt berekent voor alle unit tests, er wordt gekeken of de in geteste files alle functies, lines, branches en statements bekeken en dus getest worden. Er wordt automatisch bij elke test dan een percentage per file gegeven, 100% betekent dat alles gecovered wordt en als dit niet het geval is kan je ook zien wat niet gecovered wordt. De bedoeling is dat alles 100% is maar als dat in de tijd niet mogelijk is dan is dat geen probleem.
 
 ## 3.1 Every sprint, de code coverage is increased, proven with output of metrics tools.
 
