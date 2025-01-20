@@ -243,6 +243,8 @@ Dit is zeer gemakkelijk in een project waar je alleen maar werkt in .js bestande
 
 We hebben ervoor gekozen om de enige file waar we typescript in hebben gebruikt te excluden uit de linter, omdat we het niet waard vonden om een typescript plugin toe te voegen aangezien het niet werkte.
 
+![image](https://github.com/user-attachments/assets/736c411c-a8ee-4654-a247-2ab0adb5498b)
+
 En op het moment dat we de zelf gemaakt command ‘npm run lint’ gebruiken krijgen we dit
 
 ![image](https://github.com/user-attachments/assets/6e447147-29b3-45e7-90a7-337781870860)
