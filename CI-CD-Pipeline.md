@@ -118,7 +118,7 @@ Mocht er wel een error zijn dan zie je het volgende:
 
 ## 2.3 the operation of the pipeline is made clear by means of a UML sequence diagram.
 
-![image](https://github.com/user-attachments/assets/4e9429f6-25c0-4ca4-b3f7-30497a223c52)
+![image](https://github.com/user-attachments/assets/a9688100-436b-43e7-b73a-f6990a1e0673)
 
 ## 2.4 (containerization is applied) de software code is packaged, tested, and deployed with all the required dependencies e.g. using Docker.
 
