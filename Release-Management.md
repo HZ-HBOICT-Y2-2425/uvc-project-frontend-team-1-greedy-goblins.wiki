@@ -99,7 +99,10 @@ Aan het eind van elke sprint willen we één dag inplannen om de documentatie te
 
 ## 2.8 The new software is tested with the end user (acceptance test) 
 
-Voor de oplevering van het sprint report willen we ook testen gaan uitvoeren, dit gaan we doen op vrijdag of maandag, met minimaal 3 test personen. Bij de 1e sprint is er nog niet veel functionaliteit
+Aan het eind van elke sprint hebben we minimaal 3 kandidaten genomen om te testen. Het testen verliep als volg. De test personen werden achter een laptop gezet met de app voor hen. De testers kregen daarna een paar simpele opdrachten zoals 'bestel bij een boer iets'. 
+Terwijl deze opdrachten werden uitgevoerd observeerde dan een teamlid het gedrag van de tester en maakte notities. Aan het eind van alle opdrachten vroeg de observeerder daarna nog hoe de tester zijn of haar ervaring vond. De belangrijkste vindingen van deze testen zijn hierna opgeschreven. 
+![image](https://github.com/user-attachments/assets/7611147f-0c81-4643-a476-207b45482fb2)
+
 
 ## 3.1 A (release schedule) planning is made for the long run, co-ordinated with the end user and developers.
 In totaal zijn er drie release datum's, deze zijn bij de start van het project bepaald. Dit is steeds aan het einde van een "sprint".
