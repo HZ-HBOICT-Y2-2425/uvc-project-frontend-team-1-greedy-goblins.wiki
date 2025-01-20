@@ -11,6 +11,52 @@ Link naar de [notion](https://mmic.notion.site/Lesson-5-Testing-Metrics-30c90c81
 - [ ] 3.1+
 
 ## 1.1 Unit tests are executed locally inside the IDE.
+<details>
+<summary>calculateCo2Emissions.test (Frontend)</summary>
+```
+import { calculateCo2Emissions } from "../src/lib/calculators/co2Calculator.mjs";  // adjust if the path is different
+
+describe("calculateCo2Emissions", () => {
+  it("should calculate CO2 emissions correctly", () => {
+    const productFactor = 2.5;
+    const distance = 100; // km
+    const transportFactor = 0.15;
+
+    const result = calculateCo2Emissions(productFactor, distance, transportFactor);
+    expect(result).toBe(37);  // Math.floor(100 * 2.5 * 0.15) = 37
+  });
+
+  it("should return 0 emissions when all parameters are zero", () => {
+    const result = calculateCo2Emissions(0, 0, 0);
+    expect(result).toBe(0);
+  });
+
+  it("should calculate with a large number (edge case)", () => {
+    const productFactor = 3;
+    const distance = 1000;  // km
+    const transportFactor = 0.5;
+
+    const result = calculateCo2Emissions(productFactor, distance, transportFactor);
+    expect(result).toBe(1500); // Math.floor(1000 * 3 * 0.5) = 1500
+  });
+});
+```
+</details> 
+<details>
+<summary>calculateORSRoute.test (Frontend)</summary>
+```
+```
+</details> 
+<details>
+<summary>productEmissionCalculator.test (Frontend)</summary>
+```
+```
+</details> 
+<details>
+<summary>categoryController.test (Backend)</summary>
+```
+```
+</details> 
 
 Op het moment dat je in de console ‘npm run test’ typt, worden alle .test files getest, op dit moment is dat maar één file die kijkt of 1 + 2 gelijk is aan 3, maar dit zal in de loop van het project uitgebreid worden. 
 
