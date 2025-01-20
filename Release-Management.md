@@ -51,9 +51,9 @@ Aan het eind van elke sprint leveren we onze coden op. Dit doen we door alle cod
 
 ## 2.2 An overview exist of all released user stories (and in which release).
 
-In de excel sheet die bij paragraaf 2.3 wordt benoemd noteren we ook of we met een bepaalde user story bezig zijn en of deze al gereleased is. Hierna kunnen we in de tabel filteren en een overzicht zien van onze uitgewerkte user stories.
-
-![image](https://github.com/user-attachments/assets/a4888814-92a7-447e-8662-d64d31867670)
+Dit wordt wederom bij gehouden met github actions. We kunnen alle user stories omzetten naar issues en die vervolgens linken aan een pull request.
+Vervolgens zodra deze pull request is uitgevoerd wordt de issue op Done gezet. Op die manier kunnen we bijhouden welke user stories gereleased zijn en welke niet. 
+![image](https://github.com/user-attachments/assets/64cd69ab-4b69-4403-828b-4ae16e4e97ff) 
 
 ## 2.3 The backlog contains all the items for a available development days per sprint * n sprints * m developers. (**)
 
