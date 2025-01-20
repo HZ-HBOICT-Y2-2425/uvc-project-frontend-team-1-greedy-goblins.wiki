@@ -239,7 +239,9 @@ Wij hebben ervoor gekozen om aan ons project eslint als linter toe te voegen, di
 
 Dit is zeer gemakkelijk in een project waar je alleen maar werkt in .js bestanden, dit is namelijk zo in de backend, maar in de frontend werken we vooral met svelte. In eerdere versies was het mogelijk om dit soort andere bestanden te —extracten, maar sinds versie 9.0.0 is dat niet meer mogelijk, dus hebben we op een andere manier ze samen moeten laten werken. Namelijk door een plugin genaamd eslint-plugin-svelte, deze plugin heeft zijn eigen regels die alleen gelden voor svelte bestanden, maar alle eslint regels gelden hier ook voor, na een paar toegevoegde regels ziet het eslint.config.js bestand er zo uit:
 
-![image](https://github.com/user-attachments/assets/66609307-0b8c-4d44-902d-1de445be6ff2)
+![image](https://github.com/user-attachments/assets/300e31e8-405a-4def-aff3-6f791843b154)
+
+We hebben ervoor gekozen om de enige file waar we typescript in hebben gebruikt te excluden uit de linter, omdat we het niet waard vonden om een typescript plugin toe te voegen aangezien het niet werkte.
 
 En op het moment dat we de zelf gemaakt command ‘npm run lint’ gebruiken krijgen we dit
 
