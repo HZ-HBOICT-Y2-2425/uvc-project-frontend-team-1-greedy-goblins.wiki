@@ -8,7 +8,7 @@ Link naar de [notion](https://mmic.notion.site/Lesson-4-CI-CD-Pipeline-f38befed9
 - [X] 1.2
 - [X] 2.1
 - [X] 2.2
-- [ ] 2.3
+- [X] 2.3
 - [X] 2.4
 - [ ] 3.1+
 
@@ -35,7 +35,7 @@ De pipeline installeert ook alle benodigde dependencies, en probeert alle code t
 
 ## 2.3 the operation of the pipeline is made clear by means of a UML sequence diagram.
 
-![image7](https://github.com/user-attachments/assets/d3130a6d-a193-4ea7-a5c1-2fb06c6b41c6)
+![image](https://github.com/user-attachments/assets/4e9429f6-25c0-4ca4-b3f7-30497a223c52)
 
 ## 2.4 (containerization is applied) de software code is packaged, tested, and deployed with all the required dependencies e.g. using Docker.
 
