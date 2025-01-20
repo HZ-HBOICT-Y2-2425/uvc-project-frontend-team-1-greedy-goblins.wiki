@@ -36,4 +36,6 @@ Mocht er een hotfix nodig zijn ondersteund de branching model  een hotfix-branch
 
 ## 3.1 Other branching models / workflows are useful as well but did not fit the teams way of working (elaborate on the differences).
 
+![image](https://github.com/user-attachments/assets/95524201-c39d-46d8-b341-b590f0acb60c)
+
 Zoals boven aan te vinden gaat onze voorkeur naar de branching model: master, hotfix, releases, development en feature branches. De alternatieve branch model de “Three way” maakt alleen gebruik van: master, canidate en release. Dit maakt de branching model “schoner” alleen ons team ziet hier alleen het voordeel niet aan. Zoals beschreven in: https://www.rodhilton.com/2017/04/09/a-different-branching-strategy/ houdt het voornamelijk grote features in het project met een feature switch en voorkom je merge conflicts etc. Ons project groep werkt dicht op elkaar en code reviewen elkaar dagelijks waardoor het merge process vrij eenvoudig gaat. De feature switch is ook nog niemand echt mee bekent en met de werk “load” die wij hebben kiezen we voor de meest bekende keuzen. 
