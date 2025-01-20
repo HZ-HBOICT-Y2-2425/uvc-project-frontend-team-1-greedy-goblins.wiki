@@ -119,7 +119,7 @@ De pipeline installeert ook alle benodigde dependencies, en probeert alle code t
 ![image](https://github.com/user-attachments/assets/3a15361d-3d31-41a4-865e-6eded12dd532)
 
 
-Door middel van deze dockerfile wordt een container gemaakt die benodigdheden uitvoert en ook de code test. 
+Door middel van deze dockerfile en  docker compose file wordt een container gemaakt die ervoor zorgt dat containerization wordt uitgevoerd zodra je docker compose up doet. Dit wordt ook getest bij elke push in een tweede pipeline.
 
 <details>
 <summary>Klik hier om de code van de Docker Compose Workflow te zien</summary>
