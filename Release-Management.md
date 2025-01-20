@@ -84,9 +84,9 @@ Mocht het nodig zijn dan hebben we een “hotfix” branch bedacht in ons branch
 
 ## 2.6 A hotfix release has been realized (***) 
 
-Op dit moment (29-11-2024) hebben we nog geen release gedaan.
+We hebben een hotfix uitgevoerd op een release. Er stond namelijk nog een nutteloze button in de release branch die verwijdert moest worden. 
+![image](https://github.com/user-attachments/assets/059c9934-b838-4cc6-b5eb-45c0f9a08c10)
 
-Mocht het nodig zijn dan hebben we een “hotfix” branch bedacht in ons branching model voor deze scenario.
 
 ## 2.7 Project documentation is updated for every release (to support onboarding a new developer/tester)
 
