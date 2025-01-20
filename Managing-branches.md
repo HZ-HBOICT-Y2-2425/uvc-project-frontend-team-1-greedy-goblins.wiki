@@ -19,6 +19,9 @@ Onze main repository maakt gebruik van de rulesets: Require a pull request befor
 
 Onze branching model maakt gebruik van Pull-request dat door minimaal 1 team member gecontrolleerd moet worden. Ook kunnen er meerdere features branches worden aangemaakt en in de development branch samen gemerged worden.
 
+![image](https://github.com/user-attachments/assets/23bf476a-73a5-4f1c-8f99-2bbd23b8594f)
+
+
 ## 2.2 The branching model supports multiple feature development.
 
 Zoals beschreven in 2.1 support onze branching model gebruik van meerdere feature branches uitgetakt van de development branch. Deze kunnen hier ook weer gemakkelijk in gemerged worden door middel van een pull request.
