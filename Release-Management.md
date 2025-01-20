@@ -90,7 +90,12 @@ We hebben een hotfix uitgevoerd op een release. Er stond namelijk nog een nuttel
 
 ## 2.7 Project documentation is updated for every release (to support onboarding a new developer/tester)
 
-Aan het eind van elke sprint willen we één dag inplannen om de documentatie te updaten, voor deze sprint hebben we de ERD en het Component diagram geupdate bijvoorbeeld.
+Aan het eind van elke sprint willen we één dag inplannen om de documentatie te updaten. Hiervoor hebben we het volgende verschil tussen onze dfd van sprint 1 en onze laatste dfd van sprint 3 
+![image](https://github.com/user-attachments/assets/15d1a7eb-2207-4203-8515-961f77a8f18c)
+![image](https://github.com/user-attachments/assets/b2f006e5-ac1a-4c81-8740-74a9b814193b)
+
+
+
 
 ## 2.8 The new software is tested with the end user (acceptance test) 
 
