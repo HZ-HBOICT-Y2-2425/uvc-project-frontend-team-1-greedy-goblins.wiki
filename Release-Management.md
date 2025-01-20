@@ -34,9 +34,9 @@ Ons hoofd user story bepalen we tijdens de sprint planning en noteren deze in de
 
 Aan het begin van elke sprint houden we een sprint planning waarbij we de balangrijkste taken noteren en het doel van de sprint. Dit doel gaat gecombineerd met een User Story die we uit willen werken.
 
-Hierna kunnen we sub-taken uitschrijven en gaan verdelen, hiervoor gebruiken we het sprint boord op Notion.
+Hierna kunnen we sub-taken uitschrijven en gaan verdelen, hiervoor gebruiken we git hub projects. In github Projects kan je namelijk issues aanmaken en deze koppelen aan pull requests. Deze issues kunnen we daarna opdelen in algemenen milestones. Op deze manier is het makkelijk bij te houden wanneer alle belangrijke taken van de sprints afgerond zijn.  
 
-![image](https://github.com/user-attachments/assets/4eede9cf-958e-4d5a-83cc-37ca5e0774e9)
+![image](https://github.com/user-attachments/assets/8cfe1ad1-c001-451d-9885-2f0d90b6e012)
 
 ## 1.4 The new software is smoke tested. 
 
