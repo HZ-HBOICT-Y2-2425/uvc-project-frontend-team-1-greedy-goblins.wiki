@@ -13,6 +13,7 @@ Link naar de [notion](https://mmic.notion.site/Lesson-5-Testing-Metrics-30c90c81
 ## 1.1 Unit tests are executed locally inside the IDE.
 <details>
 <summary>calculateCo2Emissions.test (Frontend)</summary>
+
 ```
 import { calculateCo2Emissions } from "../src/lib/calculators/co2Calculator.mjs";  // adjust if the path is different
 
