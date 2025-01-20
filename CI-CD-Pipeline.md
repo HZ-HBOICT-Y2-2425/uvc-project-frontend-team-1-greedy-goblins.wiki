@@ -102,6 +102,10 @@ Door het gebruik van on:push word de pipeline bij elke push geactiveerd. Dit gev
 
 Deze job geeft door aan de gebruiker wanneer er iets fout is gegaan in de pipeline. 
 
+Daarnaast maken we gebruik van een bot in onze Discord server, een snippet van wat deze bot deelt staat hieronder:
+![image](https://github.com/user-attachments/assets/1dc8c8c8-0e2f-4f0f-8cf3-67b0701a71f3)
+
+
 ## 2.2 the development pipeline produces working software.
 
 ![image6](https://github.com/user-attachments/assets/bfddac8d-1481-44c1-b8f1-b147596be1d6)
