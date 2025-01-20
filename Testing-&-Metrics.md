@@ -4,13 +4,13 @@ Link naar de [notion](https://mmic.notion.site/Lesson-5-Testing-Metrics-30c90c81
 
 ![image9](https://github.com/user-attachments/assets/1b0aa384-3212-49de-9b39-d1885a924293)
 ### Checklist
-- [X] ...
-- [X] ...
-- [X] ...
-- [ ] ...
-- [ ] ...
+- [X] 1.1
+- [X] 2.1
+- [X] 2.2
+- [ ] 2.3
+- [ ] 3.1+
 
-## 1.1 unit tests are executed locally inside the IDE.
+## 1.1 Unit tests are executed locally inside the IDE.
 
 Op het moment dat je in de console ‘npm run test’ typt, worden alle .test files getest, op dit moment is dat maar één file die kijkt of 1 + 2 gelijk is aan 3, maar dit zal in de loop van het project uitgebreid worden. 
 
