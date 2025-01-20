@@ -116,7 +116,45 @@ De pipeline installeert ook alle benodigde dependencies, en probeert alle code t
 
 ![image8](https://github.com/user-attachments/assets/93cf0add-b23a-42bd-90f7-9629ca74cc06)
 
+![image](https://github.com/user-attachments/assets/3a15361d-3d31-41a4-865e-6eded12dd532)
+
+
 Door middel van deze dockerfile wordt een container gemaakt die benodigdheden uitvoert en ook de code test. 
+
+<details>
+<summary>Klik hier om de code van de Docker Compose Workflow te zien</summary>
+
+```
+name: Docker Compose Workflow
+
+on: [push]
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+
+    steps:
+      
+name: Checkout code
+      uses: actions/checkout@v4
+
+      
+name: Install Docker Compose
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y docker-compose
+
+      
+name: Start Application with Docker Compose
+      run: |
+        docker-compose up --build -d
+
+      
+name: Verify Running Services
+      run: |
+        docker-compose ps
+```
+</details>
 
 ## 3.1 Environmental parameters are managed separately.
 
